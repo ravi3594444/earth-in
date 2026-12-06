@@ -63,3 +63,49 @@ is included in this release.
 
 [hansen]: https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html
 [jrc]: https://forobs.jrc.ec.europa.eu/GFC/v4
+
+## Optional dated recent-alert check
+
+Add `--recent-alerts private-cocoa/alerts.json --alert-as-of YYYY-MM-DD` to
+the existing command. Default: last 90 days, high/highest confidence, 100 m
+outside-plot search. Override with `--alert-days`, `--alert-nearby-m`, and
+`--alert-min-confidence`. No network is used for this step. The JSON source
+must be a licensed analytical export, not a rendered tile or screenshot.
+
+```json
+{
+  "schema_version": 1,
+  "source": {
+    "kind": "analytical_export",
+    "name": "Provider name",
+    "version": "Version of the analytical dataset",
+    "license": "License and attribution reference",
+    "url": "https://example.org/data-catalog"
+  },
+  "from": "2026-09-07",
+  "through": "2026-12-06",
+  "coverage": null,
+  "alerts": {
+    "type": "FeatureCollection",
+    "features": [{
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-6.63, 6.27]},
+      "properties": {
+        "alert_id": "unique-id",
+        "detected_on": "2026-12-02",
+        "confidence": "high"
+      }
+    }]
+  }
+}
+```
+
+Use a source-reported WGS84 Polygon/MultiPolygon for coverage, or `null` if
+unavailable. Never put a request bbox here just because the request succeeded.
+Supply coverage only when it describes the stated date span, chosen analytical
+source and detection footprint. Absence is reported only when the supplied
+coverage contains the full plot and spans the full requested window.
+A mapped positive can still flag a plot even without full coverage.
+The export checksum, reported dates, confidence counts, and nearby distance
+appear in JSON; the CSV and GeoJSON expose recent status alongside the separate
+archive status. This does not assert satellite completeness or compliance.

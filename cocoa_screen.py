@@ -133,6 +133,12 @@ def write_pack(args):
                 src, crs=loss.crs, transform=loss.transform, width=loss.width, height=loss.height,
                 nodata=255, resampling=Resampling.nearest))
         result = {pid: screen(pid, plots[pid], loss, mask, forest) for pid in used}
+    recent = None
+    if args.recent_alerts:
+        from cocoa_recent import proof
+        recent = proof(args.recent_alerts, {pid: plots[pid] for pid in used},
+                       as_of=args.alert_as_of, days=args.alert_days,
+                       nearby_m=args.alert_nearby_m, min_confidence=args.alert_min_confidence)
     rank = {NEGATIVE: 0, UNASSESSED: 1, FLAGGED: 2}
     lot_rows = [{"lot_id": lot, "status": max((result[pid]["status"] for _, pid in links), key=rank.get),
                  "links": [{"supplier_id": supplier, "plot_id": pid} for supplier, pid in sorted(links)]}
@@ -152,6 +158,15 @@ def write_pack(args):
                               "Supplier and plot links are user-reported and not independently verified.",
                               "Raster pixels are screening signals, not an area estimate."],
               "plots": list(result.values()), "lots": lot_rows}
+    if recent:
+        report["recent_alerts"] = recent
+        # Archive status remains dated; never overwrite the two evidence tracks.
+        report["recent_alerts"]["lots_requiring_on_plot_review"] = [
+            row["lot_id"] for row in lot_rows if any(
+                recent["plots"][link["plot_id"]]["status"] == "on_plot_alert_review"
+                for link in row["links"]
+            )
+        ]
     out = args.out
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     def write_json(name, doc):
@@ -160,9 +175,11 @@ def write_pack(args):
             f.write("\n")
     write_json("report.json", report)
     write_json("plots.geojson", {"type": "FeatureCollection", "features": [
-        {"type": "Feature", "geometry": plots[pid], "properties": {"plot_id": pid, "status": data["status"]}}
+        {"type": "Feature", "geometry": plots[pid], "properties": {"plot_id": pid, "status": data["status"], **({"recent_alert_status": recent["plots"][pid]["status"]} if recent else {})}}
         for pid, data in result.items()]})
     fields = ["lot_id", "supplier_id", "lot_status", *next(iter(result.values()))]
+    if recent:
+        fields += ["recent_alert_status","recent_on_plot_count","recent_nearby_count"]
     def safe(value):
         if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
             return "'" + value
@@ -174,6 +191,10 @@ def write_pack(args):
             for link in row["links"]:
                 data = dict(result[link["plot_id"]])
                 data["loss_pixels_by_year"] = json.dumps(data["loss_pixels_by_year"])
+                if recent:
+                    alert = recent["plots"][link["plot_id"]]
+                    data.update(recent_alert_status=alert["status"], recent_on_plot_count=alert["on_plot_count"],
+                                recent_nearby_count=alert["nearby_outside_plot_count"])
                 writer.writerow({k: safe(v) for k, v in dict(data, lot_id=row["lot_id"],
                                  supplier_id=link["supplier_id"], lot_status=row["status"]).items()})
     payloads = ["report.json", "plots.geojson", "evidence.csv"]
@@ -186,8 +207,16 @@ def main(argv=None):
     for flag in ("plots", "lots", "loss-year", "data-mask", "out"):
         parser.add_argument("--"+flag, required=True, type=Path)
     parser.add_argument("--forest", type=Path, help="JRC GFC2020 v4 local GeoTIFF; no negative status without it")
+    parser.add_argument("--recent-alerts", type=Path, help="Dated local analytical alert export; separate evidence track")
+    parser.add_argument("--alert-as-of", help="Required report date (YYYY-MM-DD) with --recent-alerts")
+    parser.add_argument("--alert-days", type=int, default=90)
+    parser.add_argument("--alert-nearby-m", type=int, default=100)
+    parser.add_argument("--alert-min-confidence", choices=("low", "high", "highest"), default="high")
+    args = parser.parse_args(argv)
+    if bool(args.recent_alerts) != bool(args.alert_as_of):
+        parser.error("--recent-alerts and --alert-as-of must be provided together")
     try:
-        counts = write_pack(parser.parse_args(argv))
+        counts = write_pack(args)
     except (ValueError, OSError, TypeError, KeyError, rasterio.errors.RasterioError) as exc:
         parser.exit(2, f"cocoa_screen: {exc}\n")
     print(json.dumps(dict(counts), sort_keys=True))

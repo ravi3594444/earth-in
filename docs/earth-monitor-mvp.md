@@ -86,3 +86,8 @@ The smoke test uses the saved source-backed Sentinel observations shipped with
 the repo. Its other included files are deliberately synthetic fixtures.
 It must not be used to describe real weather, cellular coverage, air quality,
 buildings, or a farm in Purnea.
+
+For a credential/input inventory without calling a provider or printing a
+secret, run `python earth_preflight.py --config private-monitor/config.json`
+(or omit the config). An existing file or a configured key is not a verified
+feed or confirmed provider entitlement.

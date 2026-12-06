@@ -40,13 +40,13 @@ class CocoaCliTests(unittest.TestCase):
                            nodata=nodata) as ds:
             ds.write(np.array([row], dtype="uint8"), 1)
 
-    def invoke(self, forest=True):
+    def invoke(self, forest=True, extra=()):
         script = Path(c.__file__).resolve()
         command = [sys.executable, str(script), "--plots", "plots.json", "--lots", "lots.csv",
                    "--loss-year", "loss.tif", "--data-mask", "mask.tif", "--out", "out"]
         if forest:
             command += ["--forest", "forest.tif"]
-        return subprocess.run(command, cwd=self.root, capture_output=True, text=True)
+        return subprocess.run(command + list(extra), cwd=self.root, capture_output=True, text=True)
 
     def run_report(self, forest=True):
         process = self.invoke(forest)
@@ -83,6 +83,19 @@ class CocoaCliTests(unittest.TestCase):
             digest, name = line.split("  ")
             self.assertEqual(digest, hashlib.sha256((root/name).read_bytes()).hexdigest())
         self.assertNotEqual(self.invoke().returncode, 0)
+
+    def test_recent_track_does_not_replace_archive(self):
+        from test_cocoa_recent import envelope, point
+        feature = point("new",.0015,.0005)
+        (self.root/"alerts.json").write_text(json.dumps(envelope([feature])))
+        proc = self.invoke(extra=["--recent-alerts","alerts.json","--alert-as-of","2026-12-06"])
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        report = json.loads((self.root/"out/report.json").read_text())
+        archived = {v["plot_id"]:v["status"] for v in report["plots"]}
+        self.assertEqual(archived["stable"], c.NEGATIVE)
+        self.assertEqual(report["recent_alerts"]["plots"]["stable"]["status"],"on_plot_alert_review")
+        self.assertIn("b", report["recent_alerts"]["lots_requiring_on_plot_review"])
+        self.assertIn("recent_alert_status",(self.root/"out/evidence.csv").read_text())
 
     def test_unknown_plot_fails_before_writing(self):
         (self.root/"lots.csv").write_text("lot_id,supplier_id,plot_id\n1,2,does-not-exist\n")
