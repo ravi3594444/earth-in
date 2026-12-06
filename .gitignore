@@ -9,3 +9,7 @@ __pycache__/
 result.json
 exports/
 .pytest_cache/
+
+# Local cocoa supplier inputs, source raster clips and evidence packs.
+/private-cocoa/
+/cocoa-evidence*/

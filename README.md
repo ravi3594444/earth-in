@@ -152,3 +152,9 @@ For faster agent responses, use report-only for numbers, use `--export-dir` for 
 ## Earth Research Source Atlas
 
 See the [research guide](docs/source-atlas/earth-research-guide.md), the [machine-readable source registry](docs/source-atlas/source-registry.json), and the [live catalog spot checks](docs/source-atlas/catalog-spot-checks.csv). The registry documents sources for future report workflows; not every entry is integrated into this CLI.
+
+## Cocoa evidence pilot
+
+The [cocoa forest-change CLI](docs/cocoa-screen.md) takes private plot
+boundaries, a lot-to-plot CSV and local forest rasters. It outputs a
+SHA-256-verified evidence pack for human review, not a compliance determination.
