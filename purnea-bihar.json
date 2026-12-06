@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "status": "ok",
+  "generated_at": "2026-12-05T17:16:36.819688Z",
+  "area": {
+    "input": "place",
+    "query": "Purnea, Bihar",
+    "label": "Purnia, Purnia East, Purnia, Bihar, 854301, India",
+    "place_type": "city",
+    "geometry_description": "Geocoder bounding box, not an administrative boundary",
+    "bbox": [
+      87.3131227,
+      25.6173312,
+      87.6331227,
+      25.9373312
+    ],
+    "center": [
+      25.7773312,
+      87.4731227
+    ],
+    "geocoder": {
+      "source": "Nominatim",
+      "endpoint": "https://nominatim.openstreetmap.org",
+      "osm_type": "node",
+      "osm_id": 245738523,
+      "cache_hit": true,
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "attribution_url": "https://www.openstreetmap.org/copyright"
+    }
+  },
+  "vegetation": {
+    "status": "ok",
+    "provider": "Microsoft Planetary Computer",
+    "collection": "sentinel-2-l2a",
+    "scene_id": "S2B_MSIL2A_20261202T045149_R076_T45RWJ_20261202T064704",
+    "captured_at": "2026-12-02T04:51:49.024000Z",
+    "tile_cloud_pct": 0.061677,
+    "area_observed_pct": 100.0,
+    "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20261202T045149_R076_T45RWJ_20261202T064704",
+    "processing_baseline": "05.13",
+    "sampling_resolution_m": 30,
+    "grid_crs": "EPSG:6933",
+    "mean_ndvi": 0.364182,
+    "green_pct": 22.9026,
+    "green_threshold_ndvi": 0.5,
+    "ndvi_valid_land_pixels": 1247141,
+    "green_pixels": 285628,
+    "observed_land_pixels": 1247141,
+    "total_area_pixels": 1263612,
+    "valid_ndvi_pct_of_area": 98.6965,
+    "calibration": {
+      "source": "Sentinel-2 product XML",
+      "B04_add_offset_dn": -1000.0,
+      "B08_add_offset_dn": -1000.0,
+      "quantification": 10000.0
+    },
+    "limitation": "Greenness is measured over usable land, not a crop-only mask or a plant health diagnosis."
+  },
+  "surface_water": {
+    "status": "ok",
+    "provider": "Microsoft Planetary Computer",
+    "collection": "sentinel-2-l2a",
+    "scene_id": "S2B_MSIL2A_20261202T045149_R076_T45RWJ_20261202T064704",
+    "captured_at": "2026-12-02T04:51:49.024000Z",
+    "tile_cloud_pct": 0.061677,
+    "area_observed_pct": 100.0,
+    "item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20261202T045149_R076_T45RWJ_20261202T064704",
+    "processing_baseline": "05.13",
+    "sampling_resolution_m": 30,
+    "grid_crs": "EPSG:6933",
+    "method": "Sentinel-2 L2A SCL class 6",
+    "present": true,
+    "flood_confirmed": null,
+    "water_pixels": 16471,
+    "observed_pixels": 1263612,
+    "total_area_pixels": 1263612,
+    "water_pct_of_observed": 1.3035,
+    "water_area_ha": 1482.39,
+    "unobserved_pct": 0.0,
+    "limitation": "Optical surface water only. Cannot distinguish permanent water from flooding; clouds and unknown cells are not counted as clear."
+  },
+  "soil": {
+    "status": "ok",
+    "method": "SoilGrids WCS 2.0.1 area subset",
+    "depth_cm": [
+      0,
+      5
+    ],
+    "native_resolution_m": 250,
+    "mapped_pixels": 17857,
+    "total_area_pixels": 18220,
+    "mapped_pct": 98.0077,
+    "excluded_joint_zero_pixels": 363,
+    "properties": {
+      "clay": {
+        "mean": 25.5656,
+        "unit": "percent"
+      },
+      "sand": {
+        "mean": 31.1503,
+        "unit": "percent"
+      },
+      "soc": {
+        "mean": 19.4727,
+        "unit": "g/kg"
+      }
+    },
+    "wcs_subset_bounds_m": [
+      9076750,
+      2851250,
+      9125000,
+      2887750
+    ],
+    "sources": {
+      "clay": {
+        "coverage_id": "clay_0-5cm_mean",
+        "endpoint": "https://maps.isric.org/mapserv/clay",
+        "subset_sha256": "9bdb5c06637f1e1dd4b59d064106215a010b8059bcd07c63f53b74fc4b9e5a5d"
+      },
+      "sand": {
+        "coverage_id": "sand_0-5cm_mean",
+        "endpoint": "https://maps.isric.org/mapserv/sand",
+        "subset_sha256": "136e2772460229ff19157fddb6a71f581e6e88a37d73d0b160561adbfbc2e451"
+      },
+      "soc": {
+        "coverage_id": "soc_0-5cm_mean",
+        "endpoint": "https://maps.isric.org/mapserv/soc",
+        "subset_sha256": "9dc6f20eeba05a73940136fa4cc17303e11124c0f9562ed0662c5aa3d0dd7afc"
+      }
+    },
+    "scope": "Mean of jointly mapped pixels whose centers fall in the requested area",
+    "center_point_rest": {
+      "status": "unavailable",
+      "reason": "SoilGrids REST returned incomplete center-point values"
+    }
+  },
+  "weather": {
+    "status": "skipped",
+    "reason": "OPENWEATHER_API_KEY is not set."
+  },
+  "satellite_evidence": {
+    "from_utc": "2026-11-05T17:16:36.819688Z",
+    "through_utc": "2026-12-05T17:16:36.819688Z",
+    "minimum_observed_pct": 80.0,
+    "examined_scenes": [
+      {
+        "id": "S2C_MSIL2A_20261204T044151_R033_T45RWJ_20261204T074804",
+        "captured_at": "2026-12-04T04:41:51.025000Z",
+        "tile_cloud_pct": 8.574757,
+        "area_usable_pct": 68.634,
+        "decision": "below area coverage threshold"
+      },
+      {
+        "id": "S2B_MSIL2A_20261202T045149_R076_T45RWJ_20261202T064704",
+        "captured_at": "2026-12-02T04:51:49.024000Z",
+        "tile_cloud_pct": 0.061677,
+        "area_usable_pct": 100.0,
+        "decision": "selected for NDVI"
+      }
+    ],
+    "search_limit": 36,
+    "scan_time_budget_s": 180,
+    "selection": "Newest retrieved acquisition first; low-cloud criterion uses observed AOI pixels, not the tile-wide cloud statistic."
+  },
+  "attribution": {
+    "satellite": "Contains modified Copernicus Sentinel data, processed via Microsoft Planetary Computer.",
+    "soil": "ISRIC – World Soil Information, SoilGrids 2.0 (CC BY 4.0)."
+  },
+  "summary": "Purnia, Purnia East, Purnia, Bihar, 854301, India (geocoder box). On 2026-12-02, mean NDVI was 0.364; 22.9% of usable land met the green threshold (0.50). On 2026-12-02, surface water covered 1.30% of the observed area (100.0% assessed); flooding not determined. Modeled topsoil: clay 25.6%, sand 31.2%, organic carbon 19.5 g/kg. Weather: OPENWEATHER_API_KEY is not set."
+}
