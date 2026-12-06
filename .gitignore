@@ -13,3 +13,6 @@ exports/
 # Local cocoa supplier inputs, source raster clips and evidence packs.
 /private-cocoa/
 /cocoa-evidence*/
+
+/private-monitor/
+/*-mvp.json

@@ -158,3 +158,9 @@ See the [research guide](docs/source-atlas/earth-research-guide.md), the [machin
 The [cocoa forest-change CLI](docs/cocoa-screen.md) takes private plot
 boundaries, a lot-to-plot CSV and local forest rasters. It outputs a
 SHA-256-verified evidence pack for human review, not a compliance determination.
+
+## Earth Monitor MVP
+
+Use [Earth Monitor](docs/earth-monitor-mvp.md) for a single area report across
+weather, soil, forest, construction, air, telecom, and farmer evidence.
+The data CLI and cocoa evidence CLI remain available separately.
