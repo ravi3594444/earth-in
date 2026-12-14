@@ -89,7 +89,7 @@ Coordinates are west south east north. This is the original Purnea geocoded box,
 | 7 | NASA FIRMS | NOAA-20 VIIRS fire detections as CSV with `FIRMS_MAP_KEY`. |
 | 8 | Google Earth Engine | Research mode: clipped JRC Global Surface Water v1.4 historical raster. Requires an authenticated, registered Earth Engine project and optional Python dependency. |
 | 9 | Microsoft Planetary Computer | Data catalog and COG delivery for multiple layers; no separate API key. |
-| 10 | AWS Open Data / Earth Search | `--satellite-provider aws` is a verified keyless alternate Sentinel-2 backend. Uses the public Element 84 Sentinel-2 C1 L2A dataset and STAC scale/offset. No requester-pays bucket. |
+| 10 | AWS Open Data / Earth Search | `--satellite-provider aws` is a verified keyless alternate Sentinel-2 backend. Uses the public Element 84 Sentinel-2 Collection 1 L2A dataset and asset scale/offset. If Collection 1 has no items, the legacy AWS COG collection is queried; ambiguous legacy calibration is rejected. No requester-pays bucket. |
 | 11 | Planet Education | Research mode: entitled PlanetScope scene catalog and a bounded visual preview if the account allows tiles. No calibrated raster, tasking, order, activation or full download. Requires approved research/education access. |
 | 12 | OpenWeather | Current conditions and 5-day forecast with `OPENWEATHER_API_KEY`. |
 | 13 | Open-Meteo | Research mode: live verified current conditions, 5-day hourly/daily forecast, and up to 30 days of historical modeled data as JSON and CSV. No key. |
@@ -132,7 +132,7 @@ python area_data.py --bbox 87.3131227 25.6173312 87.6331227 25.9373312 \
   --extra-layers all --export-dir purnea-research --out purnea-research.json
 ```
 
-AWS supplies the core Sentinel-2 data in this example; Planetary Computer still supplies other requested datasets. Use `--sources-only --extra-layers openmeteo earthengine planet` to test only the three research adapters; omit the Sentinel-2 backend flag for that mode.
+AWS supplies the core Sentinel-2 data in this example; Planetary Computer still supplies other requested datasets. The two Sentinel-2 backends can store different sample values for the same product. [Calibration rules and live spot check](docs/sentinel2-ndvi-offset.md). Use `--sources-only --extra-layers openmeteo earthengine planet` to test only the three research adapters; omit the Sentinel-2 backend flag for that mode.
 
 - **Open-Meteo:** No token needed for the [noncommercial hosted API](https://open-meteo.com/en/docs). Forecast and reanalysis are objectively scoped and never silently mixed. The forecast isn't fetched on a historical `--as-of` run.
 - **Earth Engine:** Install `requirements-research.txt`, configure [Earth Engine authentication](https://developers.google.com/earth-engine/guides/auth), and set `EE_PROJECT` to a [registered, verified noncommercial Google Cloud project](https://developers.google.com/earth-engine/guides/access). Use standard authenticated worker credentials, or a valid short-lived `EE_ACCESS_TOKEN`. The adapter exports [JRC Global Surface Water v1.4](https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater) occurrence, seasonality, recurrence and extent (1984–2021), not a recent flood image. Request size is bounded; larger regions may have coarser samples. No storage or export job is started on Google.
