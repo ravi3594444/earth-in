@@ -34,9 +34,14 @@ OSM_POLICY = "https://operations.osmfoundation.org/policies/nominatim/"
 S2 = "sentinel-2-l2a"
 EARTH_SEARCH = "https://earth-search.aws.element84.com/v1"
 EARTH_SEARCH_S2 = "sentinel-2-c1-l2a"
+EARTH_SEARCH_LEGACY_S2 = "sentinel-2-l2a"
 RESEARCH_SOURCES = frozenset({"earthengine","planet","openmeteo"})
 RESEARCH_LABEL = "NONCOMMERCIAL RESEARCH ONLY"
 AWS_ASSET_HOST = "e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com"
+AWS_COG_HOSTS = {
+    EARTH_SEARCH_S2: AWS_ASSET_HOST,
+    EARTH_SEARCH_LEGACY_S2: "sentinel-cogs.s3.us-west-2.amazonaws.com",
+}
 AWS_BANDS = dict(SCL="scl", B01="coastal", B02="blue", B03="green", B04="red",
                  B05="rededge1", B06="rededge2", B07="rededge3", B08="nir",
                  B8A="nir08", B09="nir09", B11="swir16", B12="swir22")
@@ -253,30 +258,57 @@ class EarthSearchAssets(SignedAssets):
     def url(self,item,key):
         url=item["assets"][AWS_BANDS.get(key,key)]["href"]
         p=urlsplit(url)
-        if p.scheme!="https" or p.netloc!=AWS_ASSET_HOST or p.query or not p.path.endswith(".tif"):
-            raise DataError("Earth Search asset is not an allowed public TIFF.")
+        host=AWS_COG_HOSTS.get(item.get("collection"))
+        if not host or p.scheme!="https" or p.netloc!=host or p.query or p.fragment or not p.path.endswith(".tif"):
+            raise DataError("Earth Search asset is not an allowed public COG.")
         return url
 
+def processing_baseline(item):
+    value=item["properties"].get("s2:processing_baseline")
+    if not isinstance(value,str) or not re.fullmatch(r"[0-9]{1,2}\.[0-9]{1,2}",value):
+        raise DataError("Sentinel-2 processing baseline is missing or invalid")
+    return tuple(map(int,value.split(".")))
+
 def earth_search_calibration(item):
+    reads=EarthSearchAssets(None)
+    for key in ("B04","B08"):
+        reads.url(item,key)  # The COG flag does not describe original JP2 assets.
+    baseline=processing_baseline(item)
     vals=[item["assets"][key]["raster:bands"][0] for key in ("red","nir")]
     scales=[float(v["scale"]) for v in vals]
+    if not (scales[0]==scales[1] and math.isfinite(scales[0]) and scales[0]>0 and math.isfinite(1/scales[0])):
+        raise DataError("Earth Search returned unsupported reflectance scaling.")
+    quant=1/scales[0]
+    if baseline<(4,0):
+        return 0.0,0.0,quant,"pre-04.00 Earth Search COG"
+    flag=item["properties"].get("earthsearch:boa_offset_applied")
+    if flag is not None and type(flag) is not bool:
+        raise DataError("Earth Search offset-applied flag is not a boolean.")
+    if flag is True:
+        # Live legacy AWS COGs can retain the raw JP2's -0.1 STAC offset
+        # even though the converter already shifted the stored samples.
+        return 0.0,0.0,quant,"Earth Search COG: BOA offset already applied"
+    if item.get("collection")==EARTH_SEARCH_LEGACY_S2:
+        # Some legacy AWS items with a false flag and -0.1 already have
+        # shifted pixels. Do not guess; use Collection 1 or the raw product.
+        raise DataError("Legacy Earth Search COG calibration is ambiguous; use Planetary Computer or Collection 1.")
     offsets=[float(v["offset"]) for v in vals]
-    if not (scales[0]==scales[1] and math.isfinite(scales[0]) and scales[0]>0 and all(map(math.isfinite,offsets))):
-        raise DataError("Earth Search returned unsupported reflectance scale/offset.")
-    return offsets[0]/scales[0],offsets[1]/scales[0],1/scales[0],"Earth Search STAC reflectance scaling"
+    if not all(math.isfinite(o) and o<=0 and math.isfinite(o/scales[0]) for o in offsets):
+        raise DataError("Earth Search returned unsupported reflectance offsets.")
+    if flag is False and any(o==0 for o in offsets):
+        raise DataError("Earth Search reports an unapplied offset but omits a band correction.")
+    return offsets[0]/scales[0],offsets[1]/scales[0],quant,"Earth Search COG: per-band STAC scaling"
 
 def calibration(assets,item):
-    baseline=item["properties"].get("s2:processing_baseline")
-    if not baseline:
-        raise DataError("Sentinel-2 processing baseline is missing")
-    if float(baseline)<4:
+    if processing_baseline(item)<(4,0):
         return (0.0,0.0,10000.0,"pre-04.00 product")
     raw=fetch(assets.session,assets.url(item,"product-metadata"),limit=1_500_000,
               service="Sentinel-2 product calibration")
     root=ET.fromstring(raw)
     offsets={v.get("band_id"):float(v.text) for v in root.iter() if v.tag.rsplit("}",1)[-1]=="BOA_ADD_OFFSET"}
     quant=next((float(v.text) for v in root.iter() if v.tag.rsplit("}",1)[-1]=="BOA_QUANTIFICATION_VALUE"),None)
-    if "3" not in offsets or "7" not in offsets or not quant or quant<=0:
+    if ("3" not in offsets or "7" not in offsets or quant is None or not math.isfinite(quant)
+            or quant<=0 or not all(math.isfinite(offsets[k]) for k in ("3","7"))):
         raise DataError("Sentinel-2 product XML lacked B04/B08 reflectance calibration")
     return offsets["3"],offsets["7"],quant,"Sentinel-2 product XML"
 
@@ -316,6 +348,9 @@ def satellite(session,area,ring,args,now,out=None):
     collection=EARTH_SEARCH_S2 if use_aws else S2
     items=(stac_items(session,area["bbox"],start,end,collection=collection,catalog=catalog)
            if use_aws else stac_items(session,area["bbox"],start,end))
+    if use_aws and not items:
+        collection=EARTH_SEARCH_LEGACY_S2
+        items=stac_items(session,area["bbox"],start,end,collection=collection,catalog=catalog)
     receipts=[]
     best=None
     best_water=None
@@ -351,9 +386,9 @@ def satellite(session,area,ring,args,now,out=None):
                     limitation="Optical surface water only. Cannot distinguish permanent water from flooding; clouds and unknown cells are not counted as clear.")
                 if out:
                     optical_exports(out,source,scl,aoi,grid)
+            radd,nadd,quant,cm=earth_search_calibration(f) if use_aws else calibration(signed,f)
             red=signed.raster(f,"B04",grid,"float32",float("nan"))
             nir=signed.raster(f,"B08",grid,"float32",float("nan"))
-            radd,nadd,quant,cm=earth_search_calibration(f) if use_aws else calibration(signed,f)
             z=optical_numbers(scl,red,nir,aoi,radd,nadd,quant,args.green_threshold)
             if not z["observed_land"] or z["valid_ndvi"]/z["observed_land"]<args.min_coverage:
                 row["decision"]="insufficient valid NDVI on observed land"

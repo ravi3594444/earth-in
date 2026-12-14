@@ -23,7 +23,8 @@ START=datetime(2026,12,2,tzinfo=UTC)
 class SourceTests(unittest.TestCase):
     def test_aws_reflectance_uses_catalog_scaling(self):
         host="https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/"
-        item={"assets":{b:{"href":host+b+".tif","raster:bands":[{"scale":.0001,"offset":-.1}]}
+        item={"collection":"sentinel-2-c1-l2a","properties":{"s2:processing_baseline":"05.13"},
+              "assets":{b:{"href":host+b+".tif","raster:bands":[{"scale":.0001,"offset":-.1}]}
                         for b in ("red","nir")}}
         r,n,q,_=earth_search_calibration(item)
         self.assertEqual((r,n,q),(-1000,-1000,10000))
