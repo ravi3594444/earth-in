@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+
+backend/frontend/
+
+/node_modules
+/backend/frontend

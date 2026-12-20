@@ -1,0 +1,6 @@
+**
+!requirements.txt
+!cloudy/
+!cloudy/**
+**/.env*
+**/__pycache__

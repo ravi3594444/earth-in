@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "status": "partial",
+  "generated_at": "2026-12-19T11:01:47.606343Z",
+  "area": {
+    "input": "bbox",
+    "label": "Public Purnea demonstration area",
+    "bbox": [
+      87.46168,
+      25.7588,
+      87.48142,
+      25.77666
+    ],
+    "center": [
+      25.76773,
+      87.47155000000001
+    ]
+  },
+  "vegetation": {
+    "status": "ok",
+    "provider": "Element 84 Earth Search (AWS)",
+    "collection": "sentinel-2-c1-l2a",
+    "scene_id": "S2C_T45RWJ_20261217T045343_L2A",
+    "captured_at": "2026-12-17T05:01:29.773000Z",
+    "tile_cloud_pct": 7.524287,
+    "area_observed_pct": 100.0,
+    "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T45RWJ_20261217T045343_L2A",
+    "processing_baseline": "05.13",
+    "sampling_resolution_m": 20,
+    "grid_crs": "EPSG:6933",
+    "mean_ndvi": 0.313347,
+    "green_pct": 9.0815,
+    "green_threshold_ndvi": 0.5,
+    "ndvi_valid_land_pixels": 9690,
+    "green_pixels": 880,
+    "observed_land_pixels": 9690,
+    "total_area_pixels": 9690,
+    "valid_ndvi_pct_of_area": 100.0,
+    "calibration": {
+      "source": "Earth Search STAC reflectance scaling",
+      "B04_add_offset_dn": -1000.0,
+      "B08_add_offset_dn": -1000.0,
+      "quantification": 10000.0
+    },
+    "limitation": "Greenness is measured over usable land, not a crop-only mask or a plant health diagnosis."
+  },
+  "surface_water": {
+    "status": "ok",
+    "provider": "Element 84 Earth Search (AWS)",
+    "collection": "sentinel-2-c1-l2a",
+    "scene_id": "S2C_T45RWJ_20261217T045343_L2A",
+    "captured_at": "2026-12-17T05:01:29.773000Z",
+    "tile_cloud_pct": 7.524287,
+    "area_observed_pct": 100.0,
+    "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T45RWJ_20261217T045343_L2A",
+    "processing_baseline": "05.13",
+    "sampling_resolution_m": 20,
+    "grid_crs": "EPSG:6933",
+    "method": "Sentinel-2 L2A SCL class 6",
+    "present": false,
+    "flood_confirmed": null,
+    "water_pixels": 0,
+    "observed_pixels": 9690,
+    "total_area_pixels": 9690,
+    "water_pct_of_observed": 0.0,
+    "water_area_ha": 0.0,
+    "unobserved_pct": 0.0,
+    "limitation": "Optical surface water only. Cannot distinguish permanent water from flooding; clouds and unknown cells are not counted as clear."
+  },
+  "soil": {
+    "status": "insufficient_data",
+    "reason": "SoilGrids WCS clay: HTTP 503",
+    "center_point_rest": {
+      "status": "unavailable",
+      "reason": "SoilGrids REST: HTTP 503"
+    }
+  },
+  "weather": {
+    "status": "skipped",
+    "reason": "OPENWEATHER_API_KEY is not set."
+  },
+  "satellite_evidence": {
+    "from_utc": "2026-12-11T11:01:47.606343Z",
+    "through_utc": "2026-12-19T11:01:47.606343Z",
+    "minimum_observed_pct": 80.0,
+    "provider": "Element 84 Earth Search (AWS)",
+    "examined_scenes": [
+      {
+        "id": "S2B_T45RWJ_20261219T044846_L2A",
+        "captured_at": "2026-12-19T04:51:35.625000Z",
+        "tile_cloud_pct": 22.890291,
+        "area_usable_pct": 17.3478,
+        "decision": "below area coverage threshold"
+      },
+      {
+        "id": "S2C_T45RWJ_20261217T045343_L2A",
+        "captured_at": "2026-12-17T05:01:29.773000Z",
+        "tile_cloud_pct": 7.524287,
+        "area_usable_pct": 100.0,
+        "decision": "selected for NDVI"
+      }
+    ],
+    "search_limit": 36,
+    "scan_time_budget_s": 180,
+    "selection": "Newest retrieved acquisition first; low-cloud criterion uses observed AOI pixels, not the tile-wide cloud statistic."
+  },
+  "attribution": {
+    "satellite": "Contains modified Copernicus Sentinel data via Element 84 Earth Search on AWS.",
+    "soil": "ISRIC – World Soil Information, SoilGrids 2.0 (CC BY 4.0)."
+  },
+  "summary": "Public Purnea demonstration area (bbox). On 2026-12-17, mean NDVI was 0.313; 9.1% of usable land met the green threshold (0.50). On 2026-12-17, no surface water was detected in observed cells (100.0% assessed); flooding not determined. area topsoil unavailable. Weather: OPENWEATHER_API_KEY is not set."
+}
