@@ -63,6 +63,15 @@
 }
 
 .composer,.map-panel,.page-card {background:var(--cloud-card);border-color:var(--cloud-line)}
+
+/* Show the message field's focus on the rounded composer, not a second box. */
+@supports selector(.composer:has(input:focus-visible)) {
+  .composer-row input[name="message"]:focus-visible {outline:none}
+  .composer:has(.composer-row input[name="message"]:focus-visible) {
+    outline:2px solid var(--cloud-focus);
+    outline-offset:2px;
+  }
+}
 .sidebar {background:var(--cloud-paper);border-color:var(--cloud-line)}
 .chat-view {background:var(--cloud-card)}
 .message {font-size:1rem;line-height:1.55}
