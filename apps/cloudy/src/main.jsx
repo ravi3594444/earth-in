@@ -33,6 +33,7 @@ function App() {
   const [text,setText]=useState('');
   const [epoch,setEpoch]=useState(0);
   const epochRef=useRef(0);
+  const pilotCode=useRef('');
   const root=useRef(null), menuFocus=useRef(false);
   const {area,saved}=places;
   useEffect(()=>save(areasKey,JSON.stringify(places)),[places]);
@@ -44,7 +45,7 @@ function App() {
   },[menu]);
   useEffect(()=>{
     function escape(e) {
-      if(e.key!=='Escape')return;
+      if(e.key!=='Escape'||e.defaultPrevented||document.querySelector('dialog[open]'))return;
       if(menu){menuFocus.current=true;setMenu(false);}
       else if(mapOpen)setMapOpen(false);
     }
@@ -64,7 +65,7 @@ function App() {
     setMapOpen(false);
   }
   const layouts={
-    ask:<Chat key={epoch} area={area} map={toggleMap} messages={messages} setMessages={update=>{if(epochRef.current===epoch)setMessages(update);}} text={text} setText={setText}/>,
+    ask:<Chat key={epoch} pilotCode={pilotCode} area={area} map={toggleMap} messages={messages} setMessages={update=>{if(epochRef.current===epoch)setMessages(update);}} text={text} setText={setText}/>,
     today:<Weather area={area} map={toggleMap}/>,
     areas:<SavedAreas area={area} saved={saved} map={toggleMap} onSelect={next=>setPlaces(p=>({...p,area:next}))}/>,
     reports:<Briefs area={area} onAsk={()=>go('ask')}/>,

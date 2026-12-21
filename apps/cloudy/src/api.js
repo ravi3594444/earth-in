@@ -1,25 +1,34 @@
-// Provider keys never enter the client bundle. The pilot code lives in tab memory only.
-let pilotCode="";
-export async function askCloudy(question, fetcher=fetch) {
+export class CloudyRequestError extends Error {
+  constructor(message, status=0, runId=null) {
+    super(message);
+    this.name='CloudyRequestError';
+    this.status=status;
+    this.runId=runId;
+  }
+}
+
+// Callers own the pilot credential in memory. The API client never prompts or retries.
+export async function askCloudy(question, fetcher=fetch, {pilotCode='', signal}={}) {
   let response;
   try {
-    const send=()=>fetcher('/api/cloudy/ask',{
+    const timeout=AbortSignal.timeout(245000);
+    response=await fetcher('/api/cloudy/ask',{
       method:'POST',
       headers:{'Content-Type':'application/json',...(pilotCode?{'X-Cloudy-Pilot-Code':pilotCode}:{})},
       body:JSON.stringify({area_id:'purnea-public',question}),
-      signal:AbortSignal.timeout(245000),
+      signal:signal?AbortSignal.any([signal,timeout]):timeout,
     });
-    response=await send();
-    if(response.status===401&&typeof window!=='undefined'){
-      pilotCode=window.prompt('Enter your Cloudy pilot access code')?.trim()??'';
-      if(pilotCode)response=await send();
-    }
-  } catch {
-    throw Error('Could not reach Cloudy staging. No sample was substituted.');
+  } catch (error) {
+    if(signal?.aborted)throw error;
+    throw new CloudyRequestError('Could not reach Cloudy staging. No sample was substituted.');
   }
   const data=await response.json().catch(()=>null);
   if(!response.ok||!data||!['live','saved_demo'].includes(data.mode)||typeof data.answer!=='string'||!data.answer.trim()){
-    throw Error(typeof data?.detail==='string'?data.detail:'Cloudy staging did not return a report. No sample was substituted.');
+    throw new CloudyRequestError(
+      typeof data?.detail==='string'?data.detail:'Cloudy staging did not return a report. No sample was substituted.',
+      response.status,
+      response.headers.get('X-Cloudy-Run-Id'),
+    );
   }
   return {
     body:data.answer, sources:Array.isArray(data.evidence)?data.evidence:[],
