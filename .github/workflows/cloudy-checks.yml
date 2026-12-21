@@ -1,0 +1,47 @@
+name: Cloudy checks
+
+on:
+  pull_request:
+    paths:
+      - 'apps/cloudy/**'
+      - '.github/workflows/cloudy-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/cloudy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/cloudy/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/cloudy/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: apps/cloudy/backend/requirements.txt
+      - run: python -m pip install -r requirements.txt ruff==0.17.8
+      - run: python -m ruff check --select E9,F63,F7,F82 .
+      - run: python -m unittest discover -q

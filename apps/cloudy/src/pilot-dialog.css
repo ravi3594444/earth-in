@@ -1,0 +1,11 @@
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-matcha/theme.css';
+
+.pilot-form {display:grid;gap:10px;padding:0 18px 18px;color:var(--cloud-text);font:inherit}
+.pilot-form p {margin:0;color:var(--cloud-muted)}
+.pilot-form label {font-weight:700}
+.pilot-form input {box-sizing:border-box;width:100%;min-height:44px;border:1px solid var(--cloud-line);border-radius:12px;padding:8px 12px;background:var(--cloud-card);color:var(--cloud-text);font-size:16px}
+.pilot-form .pilot-error {color:#922f28}
+.pilot-actions {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:6px}
+.pilot-actions .secondary {padding-inline:16px}
