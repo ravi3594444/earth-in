@@ -69,7 +69,7 @@ export function Chat({area, map, messages, setMessages, text, setText, pilotCode
     if(!hasSavedEvidence(area)){
       setRetry(null);
       finish(job,{
-        body:area.field?'The drawn boundary is a sketch. Cloudy can’t measure it yet.':
+        body:area.field?'The selected boundary is not connected to live measurements yet.':
           `Live reports aren’t available for ${job.label} yet. Select the public Purnea area to test a report.`,
         note:'Area not connected',
       });

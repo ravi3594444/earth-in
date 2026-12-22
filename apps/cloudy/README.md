@@ -23,3 +23,24 @@ from `backend/` after installing `requirements.txt`.
 
 The pilot code is not stored across refreshes. Canceling access keeps the draft.
 Do not add browser-native `prompt()` back to the React UI: the lint gate rejects it.
+
+## Google Maps browser configuration
+Set `VITE_GOOGLE_MAPS_API_KEY` in the Vercel project (never commit the value).
+This is a browser-exposed key by design: restrict it to the exact approved HTTPS
+website origins, and enable only Maps JavaScript API and Places API (New).
+For local development, use a separate restricted test key allowed on localhost.
+The map loads only when the map panel is opened; Places autocompletion is on demand.
+When the key is absent the existing explicitly illustrative map is retained.
+Google results and arbitrary map selections are session-only and never submitted
+to the report agent or saved in local storage. Google imagery is not scientific
+evidence or an input to any model. Only the independent public Purnea pilot is
+connected to report generation. Other areas require the future verified AOI backend.
+
+Map fixture tests exercise React on desktop and mobile without contacting Google:
+```sh
+VITE_GOOGLE_MAPS_API_KEY=fixture-map-key npm run build
+CLOUDY_MAP_FIXTURE=1 npm run test:e2e -- maps.spec.js
+```
+For actual Google verification, open on a permitted origin and check map tiles,
+place autocomplete and the exact public pilot selection separately. A
+`RefererNotAllowedMapError` means the current website origin is not authorized.

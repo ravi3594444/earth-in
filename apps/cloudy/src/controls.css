@@ -119,3 +119,17 @@
 }
 
 .retry-report {display:block;margin:8px auto 18px;padding-inline:16px}
+
+/* Real maps load only when the area panel is opened. Keep Google's attribution visible. */
+.google-map-search{display:grid;gap:6px;flex:none;min-width:0}
+.google-search-slot{min-width:0;min-height:42px;display:grid;align-items:center}
+.google-search-slot gmp-place-autocomplete{width:100%;min-width:0;color-scheme:light}
+.google-pilot{justify-self:start;font-size:12px}
+.google-map-frame{min-height:130px;position:relative}
+.google-map-canvas{position:absolute;inset:0}
+.google-map-state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;background:#f6faf5;color:var(--ink);z-index:2}
+.google-map-state small,.google-map-note,.google-map-terms{font-size:11px;color:var(--muted)}
+.google-map-note{margin:5px 0 8px;line-height:1.3}
+.google-map-terms{display:flex;gap:4px;align-items:center;justify-content:center;flex:none}
+.google-map-terms a{color:inherit;text-decoration:underline}
+.mini-preview-label{position:absolute;top:4px;left:5px;border-radius:4px;padding:2px 4px;background:#fffffff0;font-size:8px;color:#315b48}

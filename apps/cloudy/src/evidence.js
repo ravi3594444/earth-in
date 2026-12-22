@@ -7,7 +7,7 @@ export const samplePlaces = [
 ];
 const savedPurnea = Object.freeze(saved);
 export function hasSavedEvidence(area) {
- return area?.city === 'Purnea' && area?.region === 'Bihar' && !area.field && !area.points?.length;
+ return area?.city === 'Purnea' && area?.region === 'Bihar' && !area.field && !area.points?.length && area.mapSource!=='google' && !area.geoBounds && !area.center;
 }
 export function areaBrief(area) {
  if (!hasSavedEvidence(area)) return null;

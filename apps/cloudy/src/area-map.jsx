@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {Icon, areaName, areaDesc} from './chrome.jsx';
 import {samplePlaces} from './evidence.js';
+import {GoogleAreaMap,hasGoogleMaps} from './google-area-map.jsx';
 
 const normal = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const svgPoints = points => points.map(p=>p.join(',')).join(' ');
@@ -12,10 +13,14 @@ export function MapArt({points=[], large=false}) {
 }
 export function MiniMap({area, onOpen}) {
   return <button type="button" className="mini-map" aria-label="Open area map" onClick={onOpen}>
-    <MapArt points={area.points}/><span className="mini-expand"><Icon name="expand"/></span><span className="mini-name"><Icon name="pin"/>{areaName(area)}</span>
+    <MapArt points={area.points}/><span className="mini-expand"><Icon name="expand"/></span><span className="mini-name"><Icon name="pin"/>{areaName(area)}</span><span className="mini-preview-label">Map preview</span>
   </button>;
 }
-export function AreaMap({area, onClose, onUse}) {
+export function AreaMap(props) {
+  const [fallback,setFallback]=useState(false);
+  return hasGoogleMaps&&!fallback?<GoogleAreaMap {...props} onFallback={()=>setFallback(true)}/>:<ExampleAreaMap {...props}/>;
+}
+function ExampleAreaMap({area, onClose, onUse}) {
   const [pending,setPending]=useState(area);
   const [query,setQuery]=useState('');
   const [showResults,setShowResults]=useState(false);

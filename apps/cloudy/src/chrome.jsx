@@ -24,7 +24,7 @@ export function Sidebar({route, menu, go, closeMenu, newChat}) {
     <p className="side-label">Workspace</p><nav>{nav.map(([id,icon,label])=>
       <button key={id} type="button" className={'nav-link'+(route===id?' current':'')} aria-current={route===id?'page':undefined} onClick={()=>go(id)}><Icon name={icon}/>{label}</button>
     )}</nav>
-    <div className="side-foot"><div className="sp-dot"/><div><b>Prototype</b><small>Saved data · illustrative map</small></div></div>
+    <div className="side-foot"><div className="sp-dot"/><div><b>Prototype</b><small>Private pilot · map on demand</small></div></div>
   </aside>;
 }
 export function TopBar({route, menu, toggleMenu, collapsed, toggleSidebar, mapOpen, toggleMap}) {

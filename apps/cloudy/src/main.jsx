@@ -5,6 +5,7 @@ import {Chat} from './chat.jsx';
 import {AreaMap} from './area-map.jsx';
 import {Briefs, SavedAreas, Weather} from './pages.jsx';
 import {samplePlaces} from './evidence.js';
+import {persistedAreas} from './map-selection.js';
 import symbols from './symbols.js';
 import './theme.css';
 import './controls.css';
@@ -36,7 +37,7 @@ function App() {
   const pilotCode=useRef('');
   const root=useRef(null), menuFocus=useRef(false);
   const {area,saved}=places;
-  useEffect(()=>save(areasKey,JSON.stringify(places)),[places]);
+  useEffect(()=>save(areasKey,JSON.stringify(persistedAreas(places,samplePlaces))),[places]);
   useEffect(()=>save(sidebarKey,collapsed?'collapsed':'expanded'),[collapsed]);
   useLayoutEffect(()=>{
     if(!menuFocus.current)return;

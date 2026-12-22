@@ -4,6 +4,7 @@ import {MapArt, MiniMap} from './area-map.jsx';
 import {areaBrief} from './evidence.js';
 
 export function Weather({area,map}) {
+  if(area.mapSource==='google')return <section className="page today-view"><div className="page-intro"><div><span className="tiny-label">LOCAL CONDITIONS</span><h1>Today in {area.city}</h1><p>Live weather is not connected for this selection yet.</p></div><button type="button" className="secondary" onClick={map}><Icon name="pin"/> Change area</button></div></section>;
   const metrics=[['drop','Rain today',area.rain+'%'],['wind','Wind',area.wind+' km/h'],['cloud','Humidity',area.humidity+'%']];
   return <section className="page today-view"><div className="page-intro">
     <div><span className="tiny-label">LOCAL CONDITIONS</span><h1>Today in {area.city}</h1><p>Weather for {areaName(area)}.</p></div>
