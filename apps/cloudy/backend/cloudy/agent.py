@@ -148,7 +148,27 @@ def make_agent(*, model=MODEL, bbox=DEFAULT_BBOX, fixture=False, browser_worker=
         tool_context.state["temp:papers_result"]=result
         return result
 
+    async def get_optical_water_index(tool_context: ToolContext) -> dict:
+        """Optional water index for current selected public area, using calibrated Sentinel-2 L2A. Not proof of flooding."""
+        if cached:=tool_context.state.get("temp:water_index"):
+            return cached
+        if fixture or not os.getenv("CLOUDY_MODELS_HF_TOKEN"):
+            return {"status":"unavailable","reason":"Live private geospatial worker is not configured"}
+        current=tool_context.state.get("temp:earth_result")
+        vegetation=(current or {}).get("vegetation",{})
+        if (current or {}).get("mode")!="live" or vegetation.get("status")!="ok":
+            return {"status":"unavailable","reason":"Request live area evidence before the water index; no eligible selected scene"}
+        from .geospatial.optical import water_for_scene
+        result=await asyncio.to_thread(water_for_scene,vegetation["scene_id"],bbox)
+        tool_context.state["temp:water_index"]=result
+        return result
+
+    tools=[get_area_evidence,look_up_purnea_advisory,find_public_papers]
+    instruction=INSTRUCTIONS
+    if not fixture and os.getenv("CLOUDY_MODELS_HF_TOKEN"):
+        tools.append(get_optical_water_index)
+        instruction+=" If a user specifically needs water evidence beyond the optical SCL result, use get_optical_water_index after get_area_evidence. Do not call it for routine weather, greenness or non-water queries; it may return unavailable. Never use it to declare new flooding."
     return Agent(name="cloudy", model=model, description="Public area evidence and farm research pilot.",
-                 instruction=INSTRUCTIONS, tools=[get_area_evidence,look_up_purnea_advisory,find_public_papers])
+                 instruction=instruction, tools=tools)
 
 root_agent = make_agent()

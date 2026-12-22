@@ -39,6 +39,10 @@ def sources(results):
                 observed = weather["current"]["observed_at"]
                 rows.append({"name": "OpenWeather", "url": "https://openweathermap.org/",
                              "date": observed[:10], "note": "Area-center conditions and forecast, not a field measurement"})
+        elif tool["tool"] == "get_optical_water_index":
+            data=blob
+            name, url, at = "Sentinel-2 MNDWI water candidate", data.get("source_url"), data.get("captured_at")
+            note = "Optical water candidate; not confirmed flooding."
         elif tool["tool"] == "look_up_purnea_advisory":
             data = blob
             name, url, at = "IMD district forecast", data.get("source_url"), data.get("issued")
