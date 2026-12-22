@@ -39,6 +39,15 @@ def sources(results):
                 observed = weather["current"]["observed_at"]
                 rows.append({"name": "OpenWeather", "url": "https://openweathermap.org/",
                              "date": observed[:10], "note": "Area-center conditions and forecast, not a field measurement"})
+            soil = blob.get("modeled_topsoil") or {}
+            if soil.get("status") == "ok":
+                coverage=soil.get("mapped_pct")
+                resolution=soil.get("native_resolution_m")
+                scope=f"{coverage:.1f}% mapped" if isinstance(coverage,(int,float)) else "Coverage unknown"
+                grid=f" · {resolution} m" if type(resolution) in (int,float) else ""
+                rows.append({"name":"SoilGrids modeled topsoil",
+                             "url":"https://docs.isric.org/globaldata/soilgrids/",
+                             "date":"", "note":scope+grid+" · modeled values, not field samples"})
         elif tool["tool"] == "get_optical_water_index":
             data=blob
             name, url, at = "Sentinel-2 MNDWI water candidate", data.get("source_url"), data.get("captured_at")
