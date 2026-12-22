@@ -1,0 +1,15 @@
+FROM python:3.12-slim-bookworm
+RUN useradd --create-home --uid 1000 app
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+# Separate environment: do not change the collector's pinned Python dependencies.
+RUN python -m venv /opt/cloudy-geo && /opt/cloudy-geo/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+RUN /opt/cloudy-geo/bin/pip install --no-cache-dir sen2sr==0.8.5 safetensors huggingface-hub==1.14.0 matplotlib numpy rasterio
+RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --chown=app:app ted_worker.py cloudy_gateway.py geo_worker.py geo_contract.py l2a_adapter.py .
+ENV HF_HUB_DISABLE_PROGRESS_BARS=1 \
+    WORKER_ID=deerflow TED_MODE=combined QUEUE_BUCKET=Ravi8084/ferrisswarm-queue
+USER app
+EXPOSE 7860
+CMD ["uvicorn", "cloudy_gateway:app", "--host", "0.0.0.0", "--port", "7860"]

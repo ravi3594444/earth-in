@@ -8,3 +8,11 @@
 - Prithvi requires 512x512 L1C blue/green/red/narrow NIR/SWIR1/SWIR2 with valid mask. Do not pass L2A/raw DNs; live keyless L1C retrieval/source QA is not wired, so not an automatic ADK path. Public held-out chip network test is not flood ground truth for an arbitrary farm.
 - Original worker backups: before-cloudy-light-models-20261222 and before-cloudy-inference-api-20261222.
 - Model API clients do not follow redirects, enforce fixed host and verify input hash and response mask/counts.
+
+## Verified staging evidence (22 December 2026)
+Both private Space model endpoints responded successfully with known inputs and denied signed-out access. Prithvi API re-evaluated India_900498 on CPU; water IoU 91.9146%, inference 4.693 seconds, total request 11.867 seconds. Validity mask zeroes unknown pixels at input, so this is a near (not bit-exact) reproduction of the earlier 91.9245% test. Deerflow preserved /health collector and tested original SR sample.
+Real Purnea exact scene S2C_T45RWJ_20261217T045343_L2A, 17 December 2026, bbox [87.46168,25.75880,87.48142,25.77666]:
+- MNDWI: 8 positive cells among 9,690 assessed 20m cells (0.082559% of assessed area; 100% of in-AOI cells assessed). Client wall time 8.979s. This is a surface-water candidate, not a confirmed flood.
+- SEN2SRLite: 128x128 input 10m sample (centered 1.28km tile, all valid), 512x512 enhanced preview at 4x grid. Model time 0.526s; client time 21.307s including data retrieval and model loading. Original 10m data remain evidence.
+- Agent11 head 34a85409b991aff774e5fd96998bceeaa49eec0c, deerflow head de882bf2ffab5391b55e945ddc99fe683cea0d29.
+- Worker source in apps/cloudy/workers. For Space builds, copy backend/cloudy/geospatial/geo_contract.py alongside worker files as geo_contract.py. Each Dockerfile assumes that layout; deerflow retains its existing ted_worker.py and requirements.txt. Deploy only private Spaces. The backend connector is not deployed to deer yet; do not claim a live ADK turn.

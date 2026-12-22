@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 MPLBACKEND=Agg HF_HUB_DISABLE_IMPLICIT_TOKEN=1 HF_HUB_DISABLE_XET=1
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+RUN pip install --no-cache-dir sen2sr rasterio safetensors huggingface_hub matplotlib terratorch==0.99.8
+WORKDIR /app
+COPY geo_contract.py prithvi_server.py /app/
+EXPOSE 7860
+CMD ["python","/app/prithvi_server.py"]
