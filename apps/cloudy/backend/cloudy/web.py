@@ -99,14 +99,14 @@ async def ask(data: Ask, request: Request):
             raise RuntimeError("empty answer")
     except HTTPException:
         raise
-    except Exception:
+    except Exception:  # noqa: BLE001 - mask upstream details at the public boundary
         raise HTTPException(503, "Cloudy did not finish. Try again. No sample was substituted.") from None
     evidence = sources(result["tool_results"])
     if live and not any(row["name"] == "Sentinel-2 NDVI" for row in evidence):
         raise HTTPException(503, "No usable satellite evidence was returned. No sample was substituted.")
     return {"answer": result["answer"], "mode": "live" if live else "saved_demo",
             "scope": "Purnea public area · not a farm parcel",
-            "evidence": evidence}
+            "evidence": evidence, "partial": result.get("partial", False)}
 
 if os.getenv("CLOUDY_API_ONLY") == "1":
     app.add_api_route("/", health, methods=["GET"], include_in_schema=False)
