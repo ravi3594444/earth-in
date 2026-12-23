@@ -12,6 +12,8 @@ This is the consolidated engineering and scientific research snapshot. It is not
 
 6. [Historical Bihar field-support benchmark](field-support/README.md). 280 actual historical Bihar polygons (10 Purnia district; none within pilot bbox), native-grid sensitivity and documented local trial lead. Geometry only, not reportability or diagnosis.
 
+7. [Ground reference / archive qualification](cloudy-label-qualification-dec23.md). Bihar trial/survey permissions, Bushland maize physical-label access and actual STAC date counts, predeclared retrospective split. No model scores.
+
 ## Reproducible evidence packs
 
 | Pack | Actual scope |
@@ -21,6 +23,7 @@ This is the consolidated engineering and scientific research snapshot. It is not
 | [Weather timing proof](proofs/cloudy-weather-timing-proof.zip) | Interval/day grouping, wrong-location/stale response and missing precip cases |
 | [Claim publication proof](proofs/cloudy-claim-publication-proof.zip) | False scripted statement admitted alongside authentic frozen receipt, isolated reference renderer |
 | [Fractional pixel proof](proofs/cloudy-fractional-pixel-proof.zip) | exactextract 0.3.0, independent geometric oracle, aligned QA mask, repeat and lint; synthetic, not a field trial |
+| [Label and archive qualification proof](proofs/cloudy-label-qualification-proof.zip) | Actual public STAC catalog pages, dataset permissions audit, consistency checks; no crop diagnosis or image pixels |
 | [Live integration proof](proofs/cloudy-live-integration-proof.zip) | One staged Purnea real Helium/ADK/Earth-in/MNDWI report, 94.334 seconds; not production availability or load |
 | [Model services proof, public copy](proofs/cloudy-model-services-live-proof-public.zip) | MNDWI/SEN2SRLite/Prithvi staged service metrics; one deployment-only queue identifier redacted |
 

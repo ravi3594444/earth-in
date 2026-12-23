@@ -1,9 +1,10 @@
 30df8a35163cea4e54ba0a9354196c3d90b03ff7749c1335a876f01b377bf746  ./.gitattributes
-cff393e0bf6821fd8a0e72cd96ca09baf9f25d970f599dad879c94f0b961abd8  ./README.md
+1cf2fd65d92a9a218c45d4d4379a2e9844c3242c73457e769ab6528448bbc54b  ./README.md
 9b4bc14fb6f9b60af21067f1be5ff7e73b9d83b734c6a7871d1a5ebfeea4db86  ./architecture-v2.md
 fff6d31dbb932b4634b02e07448783f5569ad60813b36927a1ad67bcf535bc76  ./architecture-v2.png
 37f9f470cd15550802f7e2e710df01d1b076be82ac14b85f81736fd2c5aa9646  ./architecture-v2.svg
 516facbf23a7f28883e691b688ca72f8cb7205329b0bc179979a96532b7d1467  ./capability-catalog-design.json
+6bba881c9d20e18ca498796521d8147c015d75c4a7d27d52966a2ab56789aaa2  ./cloudy-label-qualification-dec23.md
 6a833ca064b96047b97663e47da818e180a570207a72d6c371444abd61fa58fe  ./dataset-audits/cimmyt-schema-audit.json
 cc308d31ebe6f7f409f423add4c9deb3cc6eb4beb2ff8f51cb9594aca2611b1e  ./dataset-audits/vineyard-schema-audit.json
 1f4912a9c06eb657dfbded4a7b84865f303a7a0bdc4572fee92451154ce69952  ./field-support/README.md
@@ -16,6 +17,7 @@ adb8ae87aa609feb3c2c20ffbc2fe3a73d5d570d19117c081ce910bb971fc568  ./production-r
 471826eeaac11b4eba63f1e76110419f33c3842953c3f9139dc9bde5e7498990  ./proofs/cloudy-architecture-offline-proof.zip
 d1aa33c993e2bbcf2d4ba7c8f829ae27b51902e6efecd05860871b5f330d8796  ./proofs/cloudy-claim-publication-proof.zip
 c11806c275f8d02a12dd0e77090a4f648279f9811321a8c7888825b092d7b525  ./proofs/cloudy-fractional-pixel-proof.zip
+b607fccbbc7bc95653bbb1b935ffb2dd882d253361f6ea0cb287a8c13772f2f4  ./proofs/cloudy-label-qualification-proof.zip
 0565c4731d4e1174a801821f27297fd0da0a4c570c31a7a39200cd4a91f4797c  ./proofs/cloudy-live-integration-proof.zip
 d8cbf3f550364cee39c141b73a92e8644b8bfa49da429675569fe97245e77fa7  ./proofs/cloudy-model-services-live-proof-public.zip
 0206b475ac0dbc5f20fca7cc74540578f8e58b36a148f44ec158b5d953a60f8f  ./proofs/cloudy-spatial-readiness-proof.zip
