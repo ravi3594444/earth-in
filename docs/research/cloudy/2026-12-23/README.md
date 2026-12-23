@@ -10,6 +10,8 @@ This is the consolidated engineering and scientific research snapshot. It is not
 4. [Scientific validation plan](scientific-validation-plan-v1.md). Ground truth, leakage-safe evaluation, target-specific baselines, ablations, scale strategy; [CIMMYT wheat schema audit](dataset-audits/cimmyt-schema-audit.json) and [vineyard schema audit](dataset-audits/vineyard-schema-audit.json) from publisher originals. Raw field records and private locations are not included.
 5. [Fractional-pixel review](fractional-pixel-review.md). 66 offline geometry/mixed-signal cases; fractional area correct, no guarantee of clean spectral support.
 
+6. [Historical Bihar field-support benchmark](field-support/README.md). 280 actual historical Bihar polygons (10 Purnia district; none within pilot bbox), native-grid sensitivity and documented local trial lead. Geometry only, not reportability or diagnosis.
+
 ## Reproducible evidence packs
 
 | Pack | Actual scope |

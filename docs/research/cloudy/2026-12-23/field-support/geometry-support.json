@@ -1,0 +1,242 @@
+{
+  "dataset": {
+    "source": "https://data.source.coop/kerner-lab/fields-of-the-world-india/boundaries_india_2016.parquet",
+    "rows": 10013,
+    "unique_id_count": 10013,
+    "determination_dates": [
+      "2016-09-30 00:00:00+00:00"
+    ],
+    "valid_polygons": 10013
+  },
+  "hashes": {
+    "india.parquet": "ed5a4060999ec1d1c2403ef4f39dd9d3470d6cc6c109b685ef63c6e8a8c5bc4f",
+    "ADM1.geojson": "c9a7c06e804b1c9693953d2be6375f26f452ba5ae799a9d407641bcd71b3f2f5",
+    "ADM2.geojson": "1aee76dd861fb9e04102c0a6f05ff221e0aaf141c9a0fc5f0ebed9e9d96c3700"
+  },
+  "overlap": {
+    "pilot_intersect": 0,
+    "Bihar_intersect": 280,
+    "Purnia_intersect": 10
+  },
+  "cohorts": {
+    "Bihar": {
+      "n": 280,
+      "area_m2_quantiles": {
+        "min": 179.8670137815496,
+        "p10": 415.83005384777897,
+        "p50": 963.6805422276184,
+        "p90": 2459.6560863338373,
+        "max": 9894.756801175283
+      },
+      "under_1000m2": 149,
+      "native_grids": {
+        "10": {
+          "full_count_standard_quantiles": [
+            0.0,
+            0.0,
+            3.0,
+            13.0,
+            75.0
+          ],
+          "partial_count_standard_quantiles": [
+            6.0,
+            9.0,
+            15.0,
+            26.0,
+            53.0
+          ],
+          "full_area_fraction_standard_quantiles": [
+            0.0,
+            0.0,
+            0.3321512964305011,
+            0.57464191025032,
+            0.7579771944580954
+          ],
+          "zero_full_all_16_phases": 15,
+          "phase_sensitive_at_one_cell": 67,
+          "hypothetical_gates": {
+            "1": {
+              "area_possible": 280,
+              "standard": 241,
+              "all_16_phases": 198,
+              "any_16_phases": 265,
+              "standard_inset_1_5m": 205
+            },
+            "3": {
+              "area_possible": 269,
+              "standard": 154,
+              "all_16_phases": 125,
+              "any_16_phases": 199,
+              "standard_inset_1_5m": 124
+            },
+            "5": {
+              "area_possible": 235,
+              "standard": 111,
+              "all_16_phases": 93,
+              "any_16_phases": 139,
+              "standard_inset_1_5m": 75
+            }
+          }
+        },
+        "20": {
+          "full_count_standard_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            12.0
+          ],
+          "partial_count_standard_quantiles": [
+            2.0,
+            4.0,
+            7.0,
+            12.099999999999994,
+            26.0
+          ],
+          "full_area_fraction_standard_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.2994125691505141,
+            0.5568941625215678
+          ],
+          "zero_full_all_16_phases": 163,
+          "phase_sensitive_at_one_cell": 94,
+          "hypothetical_gates": {
+            "1": {
+              "area_possible": 253,
+              "standard": 55,
+              "all_16_phases": 23,
+              "any_16_phases": 117,
+              "standard_inset_1_5m": 40
+            },
+            "3": {
+              "area_possible": 109,
+              "standard": 15,
+              "all_16_phases": 7,
+              "any_16_phases": 20,
+              "standard_inset_1_5m": 8
+            },
+            "5": {
+              "area_possible": 43,
+              "standard": 5,
+              "all_16_phases": 2,
+              "any_16_phases": 8,
+              "standard_inset_1_5m": 3
+            }
+          }
+        }
+      }
+    },
+    "Purnia district": {
+      "n": 10,
+      "area_m2_quantiles": {
+        "min": 234.10154414509122,
+        "p10": 417.36266449254094,
+        "p50": 1276.9740183581405,
+        "p90": 2370.7909923741017,
+        "max": 3454.346102370403
+      },
+      "under_1000m2": 3,
+      "native_grids": {
+        "10": {
+          "full_count_standard_quantiles": [
+            1.0,
+            1.9,
+            5.0,
+            14.699999999999998,
+            21.0
+          ],
+          "partial_count_standard_quantiles": [
+            8.0,
+            9.8,
+            16.0,
+            26.5,
+            31.0
+          ],
+          "full_area_fraction_standard_quantiles": [
+            0.2592025327365964,
+            0.3556815061082299,
+            0.42378590223276447,
+            0.6125792293270725,
+            0.6544239242961596
+          ],
+          "zero_full_all_16_phases": 0,
+          "phase_sensitive_at_one_cell": 2,
+          "hypothetical_gates": {
+            "1": {
+              "area_possible": 10,
+              "standard": 10,
+              "all_16_phases": 8,
+              "any_16_phases": 10,
+              "standard_inset_1_5m": 9
+            },
+            "3": {
+              "area_possible": 9,
+              "standard": 7,
+              "all_16_phases": 6,
+              "any_16_phases": 8,
+              "standard_inset_1_5m": 7
+            },
+            "5": {
+              "area_possible": 8,
+              "standard": 6,
+              "all_16_phases": 5,
+              "any_16_phases": 7,
+              "standard_inset_1_5m": 3
+            }
+          }
+        },
+        "20": {
+          "full_count_standard_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            2.1999999999999993,
+            4.0
+          ],
+          "partial_count_standard_quantiles": [
+            4.0,
+            4.0,
+            8.0,
+            13.1,
+            14.0
+          ],
+          "full_area_fraction_standard_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.39014000225897916,
+            0.46318462382853465
+          ],
+          "zero_full_all_16_phases": 3,
+          "phase_sensitive_at_one_cell": 6,
+          "hypothetical_gates": {
+            "1": {
+              "area_possible": 9,
+              "standard": 4,
+              "all_16_phases": 1,
+              "any_16_phases": 7,
+              "standard_inset_1_5m": 3
+            },
+            "3": {
+              "area_possible": 5,
+              "standard": 1,
+              "all_16_phases": 0,
+              "any_16_phases": 1,
+              "standard_inset_1_5m": 0
+            },
+            "5": {
+              "area_possible": 4,
+              "standard": 0,
+              "all_16_phases": 0,
+              "any_16_phases": 1,
+              "standard_inset_1_5m": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "limits": "Geometry only. Historical image interpretation sample, not a probability sample of farms. No scene QA, radiometry, cloud, crop measurements or diagnosis. Standard native UTM grid and 16 hypothetical translation phases; no resampling. Gate counts are sensitivity examples, not validated gates."
+}
