@@ -1,0 +1,36 @@
+{
+  "rows": 5689,
+  "fields": 49,
+  "years": {
+    "2016-17": 777,
+    "2017-18": 1313,
+    "2018-19": 1403,
+    "2019-20": 1318,
+    "2020-21": 725,
+    "2021-22": 153
+  },
+  "states": {
+    "Bihar": 4464,
+    "UttarPradesh": 1225
+  },
+  "district_count": 10,
+  "valid_coord_pairs": 5689,
+  "unique_coord_pairs": 714,
+  "coord_decimal_digits": {
+    "0": 96,
+    "1": 789,
+    "2": 4804
+  },
+  "numeric_nonnegative_yields": 5689,
+  "has_polygon_columns": false,
+  "has_field_stress_label": false,
+  "future_feature_risks": [
+    "IrrigationNumber",
+    "HarvestDate",
+    "HarvestDay",
+    "CropLodging",
+    "GrainYield",
+    "monthly weather after cutoff",
+    "seasonal applications with unknown dates"
+  ]
+}

@@ -1,0 +1,4558 @@
+{
+  "schema": "cloudy-capability-catalog-design/0.1",
+  "status": "design_only_not_executable",
+  "source_engine_commit": "d1574cbf4df7462565530a1c756cf992d20e42708d24f4374b84f9e8398b4652",
+  "atlas_count": 95,
+  "combined_route_records": 106,
+  "static_route_counts": {
+    "account_required_not_wired": 1,
+    "catalog_only": 44,
+    "context_only": 15,
+    "credential_catalog": 1,
+    "credential_export": 1,
+    "credential_or_export": 3,
+    "discovery_only": 9,
+    "export_input": 9,
+    "local_input": 2,
+    "manual_address_check": 1,
+    "operator_geocoder": 1,
+    "public_catalog_keyed_raster": 2,
+    "public_export": 4,
+    "public_pipeline": 4,
+    "report_comparison": 1,
+    "research_only": 4,
+    "v4_documented": 3,
+    "v4_limited": 1
+  },
+  "policy": "Tags are design suggestions only, not implemented tools. Some entries are data catalog hosts, scientific reference documents, manual checks, export inputs, private inputs or research-only routes. Never load into the model wholesale. Resolve separate versioned operations, eligibility and provider health before execution. No secrets included; environment variable names only.",
+  "records": [
+    {
+      "source_id": "aeronet",
+      "source_label": "NASA AERONET",
+      "theme": "Air and atmospheric composition",
+      "atlas_evidence_type": "ground-based optical measurements",
+      "atlas_coverage_text": "Ground stations, uneven global coverage",
+      "atlas_access_text": "Public service and datasets",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Aerosol optical depth and validation, not direct surface PM2.5.",
+      "primary_source_url": "https://aeronet.gsfc.nasa.gov/",
+      "terms_to_check": "NASA data use and site attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "air.aerosol_optical_depth"
+        ],
+        "candidate_variable_tags": [
+          "aerosol_optical_depth",
+          "ground_station"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "amazon-carbon",
+      "source_label": "Gatti et al. (2021) Amazon carbon study",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "scientific paper",
+      "atlas_coverage_text": "Amazon sampling sites and study region",
+      "atlas_access_text": "DOI/publisher; full text may depend on rights",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Carbon flux context, not a live forest loss count or local emissions estimate.",
+      "primary_source_url": "https://www.nature.com/articles/s41586-021-03629-6",
+      "terms_to_check": "Cite findings; don't redistribute publisher text without permission",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "amazon_forest_carbon",
+          "forest_loss",
+          "carbon"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "bhoonidhi",
+      "source_label": "ISRO NRSC Bhoonidhi / Resourcesat",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "scene catalog",
+      "atlas_coverage_text": "India-focused data; actual catalog footprint varies",
+      "atlas_access_text": "Registered user and access token for API",
+      "atlas_status": "v4_limited",
+      "static_route": "credential_catalog",
+      "required_environment_variable_names": [
+        "BHOONIDHI_ACCESS_TOKEN"
+      ],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Optional eligible scene search; not image delivery.",
+      "primary_source_url": "https://bhoonidhi.nrsc.gov.in/bhoonidhi-api/",
+      "terms_to_check": "Open/online and eligible terms vary by product",
+      "discovery_design": {
+        "role": "catalog",
+        "proposed_operation_families": [
+          "imagery.search"
+        ],
+        "candidate_variable_tags": [
+          "satellite_scenes",
+          "resourcesat",
+          "india"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "bihar-rera",
+      "source_label": "Bihar RERA Registered Projects",
+      "theme": "Construction and cities",
+      "atlas_evidence_type": "administrative record",
+      "atlas_coverage_text": "Bihar, India",
+      "atlas_access_text": "Public portal lookup; API or bulk rights not assumed",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Project registration, not municipal permit, inspection, completion, or exhaustive construction.",
+      "primary_source_url": "https://rera.bihar.gov.in/RegisteredPP.aspx",
+      "terms_to_check": "Portal terms; strip personal details from research output",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "construction.records"
+        ],
+        "candidate_variable_tags": [
+          "construction",
+          "registered_real_estate",
+          "bihar"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "c3s-seasonal",
+      "source_label": "Copernicus C3S seasonal forecasts",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "probabilistic forecast",
+      "atlas_coverage_text": "Global model ensemble",
+      "atlas_access_text": "CDS account and product terms",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Seasonal anomalies and probabilities, not the weather on a specific day.",
+      "primary_source_url": "https://climate.copernicus.eu/how-read-c3s-seasonal-forecasts",
+      "terms_to_check": "Attribute model, issue/lead time and baseline",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "climate.seasonal_outlook"
+        ],
+        "candidate_variable_tags": [
+          "seasonal_climate",
+          "probability",
+          "temperature",
+          "precipitation"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "cams",
+      "source_label": "Copernicus Atmosphere Monitoring Service",
+      "theme": "Air and atmospheric composition",
+      "atlas_evidence_type": "modeled analysis and forecast",
+      "atlas_coverage_text": "Global and selected regional products",
+      "atlas_access_text": "ADS account / product API",
+      "atlas_status": "next",
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "cams_pm25"
+      ],
+      "scope_and_limit": "Forecast export; not a ground measurement.",
+      "primary_source_url": "https://atmosphere.copernicus.eu/data",
+      "terms_to_check": "Check product licensing and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "air.forecast"
+        ],
+        "candidate_variable_tags": [
+          "air_pollution",
+          "pm25",
+          "atmosphere"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "catalog-aws",
+      "source_label": "Element 84 Earth Search",
+      "theme": "Catalog infrastructure",
+      "atlas_evidence_type": "catalog",
+      "atlas_coverage_text": "Product-dependent",
+      "atlas_access_text": "Public STAC; use verified public COGs, not unsolicited requester-pays access",
+      "atlas_status": "v4",
+      "static_route": "v4_documented",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Alternate route to Sentinel-2, not proof from an extra independent satellite.",
+      "primary_source_url": "https://github.com/Element84/earth-search",
+      "terms_to_check": "Per collection and host",
+      "discovery_design": {
+        "role": "provider_catalog",
+        "proposed_operation_families": [
+          "imagery.search"
+        ],
+        "candidate_variable_tags": [
+          "satellite_scenes",
+          "delivery_route"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "catalog-cdse",
+      "source_label": "Copernicus Data Space catalog",
+      "theme": "Catalog infrastructure",
+      "atlas_evidence_type": "catalog",
+      "atlas_coverage_text": "Product-dependent",
+      "atlas_access_text": "Public discovery; use accounts for some processing/download",
+      "atlas_status": "v4",
+      "static_route": "v4_documented",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "STAC records and scene IDs; inventory hit is not a pixel-coverage confirmation.",
+      "primary_source_url": "https://dataspace.copernicus.eu/analyse/apis/catalogue-apis",
+      "terms_to_check": "Product and service conditions differ",
+      "discovery_design": {
+        "role": "provider_catalog",
+        "proposed_operation_families": [
+          "imagery.search"
+        ],
+        "candidate_variable_tags": [
+          "sentinel_catalog",
+          "delivery_route"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "catalog-cmr",
+      "source_label": "NASA Earthdata Search / CMR",
+      "theme": "Catalog infrastructure",
+      "atlas_evidence_type": "catalog",
+      "atlas_coverage_text": "Product-dependent",
+      "atlas_access_text": "Public metadata; Earthdata Login for some granules",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Search by bbox, date, product and version; don't activate or download a whole scene blindly.",
+      "primary_source_url": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html",
+      "terms_to_check": "Per dataset and archive",
+      "discovery_design": {
+        "role": "provider_catalog",
+        "proposed_operation_families": [
+          "imagery.search"
+        ],
+        "candidate_variable_tags": [
+          "nasa_catalog",
+          "delivery_route"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "catalog-gee",
+      "source_label": "Google Earth Engine",
+      "theme": "Catalog infrastructure",
+      "atlas_evidence_type": "processing and catalog",
+      "atlas_coverage_text": "Product-dependent",
+      "atlas_access_text": "Verified project for noncommercial quota; separate commercial terms",
+      "atlas_status": "v4_limited",
+      "static_route": "research_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Needs an approved authenticated Earth Engine project; not enabled in commercial core.",
+      "primary_source_url": "https://developers.google.com/earth-engine/datasets/catalog",
+      "terms_to_check": "Dataset terms and compute service terms both apply",
+      "discovery_design": {
+        "role": "provider_catalog",
+        "proposed_operation_families": [
+          "imagery.search"
+        ],
+        "candidate_variable_tags": [
+          "earth_observation_catalog",
+          "processing"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "catalog-mpc",
+      "source_label": "Microsoft Planetary Computer",
+      "theme": "Catalog infrastructure",
+      "atlas_evidence_type": "catalog",
+      "atlas_coverage_text": "Product-dependent",
+      "atlas_access_text": "Public STAC and selected signed cloud assets",
+      "atlas_status": "v4",
+      "static_route": "v4_documented",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Multiple datasets; same Sentinel scene on two mirrors counts once.",
+      "primary_source_url": "https://planetarycomputer.microsoft.com/catalog",
+      "terms_to_check": "Per collection; ephemeral credentials are private",
+      "discovery_design": {
+        "role": "provider_catalog",
+        "proposed_operation_families": [
+          "imagery.search"
+        ],
+        "candidate_variable_tags": [
+          "satellite_scenes",
+          "delivery_route"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "catalog-oda",
+      "source_label": "Registry of Open Data on AWS",
+      "theme": "Catalog infrastructure",
+      "atlas_evidence_type": "catalog",
+      "atlas_coverage_text": "Product-dependent",
+      "atlas_access_text": "Some public assets; some requester-pays or credentialed",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Expansion path for scientific datasets, not authorization to download in bulk.",
+      "primary_source_url": "https://registry.opendata.aws/",
+      "terms_to_check": "Check each listing and bucket policy",
+      "discovery_design": {
+        "role": "provider_catalog",
+        "proposed_operation_families": [
+          "imagery.search"
+        ],
+        "candidate_variable_tags": [
+          "open_data_catalog",
+          "delivery_route"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "chirps",
+      "source_label": "UCSB Climate Hazards Center CHIRPS",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "rainfall time series",
+      "atlas_coverage_text": "Quasi-global land band; check version and latitude extent",
+      "atlas_access_text": "Public files and docs",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Historical rainfall and anomalies; not proof water entered a building.",
+      "primary_source_url": "https://www.chc.ucsb.edu/data/chirps",
+      "terms_to_check": "Check release/use terms; cite publication",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "weather.history",
+          "water.historical"
+        ],
+        "candidate_variable_tags": [
+          "precipitation",
+          "rainfall_anomaly",
+          "drought"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "construction-records",
+      "source_label": "construction-records",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "construction_geojson"
+      ],
+      "scope_and_limit": "Use an official local permit or record export with the jurisdiction and date.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "local_input",
+        "proposed_operation_families": [
+          "construction.records"
+        ],
+        "candidate_variable_tags": [
+          "official_permits",
+          "construction",
+          "project_status"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "copdem",
+      "source_label": "Copernicus DEM",
+      "theme": "Land, soil and agriculture",
+      "atlas_evidence_type": "digital surface raster",
+      "atlas_coverage_text": "Global releases; quality/capture varies",
+      "atlas_access_text": "Public selected DEM releases",
+      "atlas_status": "v4",
+      "static_route": "public_export",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Elevation; record resolution.",
+      "primary_source_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "terms_to_check": "Explicit redistribution notice and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "land.elevation"
+        ],
+        "candidate_variable_tags": [
+          "elevation",
+          "terrain",
+          "digital_surface"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "copernicus-ems",
+      "source_label": "Copernicus Emergency Management Service Rapid Mapping",
+      "theme": "Fire and natural hazards",
+      "atlas_evidence_type": "event maps",
+      "atlas_coverage_text": "Selected activations, not all events",
+      "atlas_access_text": "Public map products by event",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Damage or extent products for specified time and activation; absence is not no event.",
+      "primary_source_url": "https://mapping.emergency.copernicus.eu/",
+      "terms_to_check": "Check map and input rights",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "hazard.event_map",
+          "public_records.search"
+        ],
+        "candidate_variable_tags": [
+          "emergency_mapping",
+          "flood",
+          "hazard"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "copernicus-marine",
+      "source_label": "Copernicus Marine Service",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "ocean measurements and models",
+      "atlas_coverage_text": "Global ocean and named regional products",
+      "atlas_access_text": "Public registration for relevant APIs/files",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Currents, SST, ocean color, salinity and waves where product supports them.",
+      "primary_source_url": "https://marine.copernicus.eu/access-data",
+      "terms_to_check": "Product-specific attribution and terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "ocean.conditions",
+          "ocean.history"
+        ],
+        "candidate_variable_tags": [
+          "ocean_temperature",
+          "marine_conditions",
+          "sea_level"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "crop-monitor",
+      "source_label": "GEOGLAM Crop Monitor",
+      "theme": "Land, soil and agriculture",
+      "atlas_evidence_type": "published assessment",
+      "atlas_coverage_text": "Major agricultural regions, program coverage varies",
+      "atlas_access_text": "Public bulletins and maps",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Crop condition interpretation and published commentary, not local yield verification.",
+      "primary_source_url": "https://www.cropmonitor.org/",
+      "terms_to_check": "Credit report/partners; check underlying inputs",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "advisory.search"
+        ],
+        "candidate_variable_tags": [
+          "crop_condition",
+          "food_security",
+          "regional_assessment"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "crossref",
+      "source_label": "Crossref REST",
+      "theme": "Published research and documents",
+      "atlas_evidence_type": "paper verification",
+      "atlas_coverage_text": "Published DOI metadata with variable completeness",
+      "atlas_access_text": "Public REST with service best practices",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Resolve DOI, authors, publication date, versions, corrections and retractions where indexed.",
+      "primary_source_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "terms_to_check": "Metadata fields have separate licensing considerations",
+      "discovery_design": {
+        "role": "discovery",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "doi",
+          "bibliography",
+          "correction",
+          "retraction"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "datacite",
+      "source_label": "DataCite API",
+      "theme": "Published research and documents",
+      "atlas_evidence_type": "dataset and DOI discovery",
+      "atlas_coverage_text": "Published datasets, software and other research objects",
+      "atlas_access_text": "Public metadata API",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Link a paper to the dataset/code version and license; verify related DOI and access.",
+      "primary_source_url": "https://support.datacite.org/docs/rest-api",
+      "terms_to_check": "Resource license differs from metadata",
+      "discovery_design": {
+        "role": "discovery",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "dataset_doi",
+          "research_metadata"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "dynamicworld",
+      "source_label": "Google/WRI Dynamic World",
+      "theme": "Land, soil and agriculture",
+      "atlas_evidence_type": "classified raster",
+      "atlas_coverage_text": "Global Sentinel-2 observation footprint",
+      "atlas_access_text": "Earth Engine catalog; compute auth/terms",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Land-cover probabilities per observation; use confidence masks and avoid calling classification noise change.",
+      "primary_source_url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+      "terms_to_check": "Product and processing access terms separate",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "land.cover",
+          "forest.change"
+        ],
+        "candidate_variable_tags": [
+          "land_cover",
+          "tree_cover",
+          "built_up"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "ecostress",
+      "source_label": "NASA ECOSTRESS Land Surface Temperature",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "thermal raster",
+      "atlas_coverage_text": "ISS observation footprint; sparse dates and cloud gaps",
+      "atlas_access_text": "Product archive / Earthdata Login where required",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Surface or skin temperature for spatial hotspots; not air temperature or a heatwave count.",
+      "primary_source_url": "https://science.data.nasa.gov/disasters/data-gallery/ecostress-land-surface-temperature",
+      "terms_to_check": "NASA product use and acknowledgement",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "heat.surface"
+        ],
+        "candidate_variable_tags": [
+          "land_surface_temperature",
+          "thermal"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "england-planning",
+      "source_label": "Planning Data for England",
+      "theme": "Construction and cities",
+      "atlas_evidence_type": "administrative record",
+      "atlas_coverage_text": "England; participating authority coverage varies",
+      "atlas_access_text": "Public API / downloads",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Applications, decisions and related planning datasets; validate authority coverage.",
+      "primary_source_url": "https://www.planning.data.gov.uk/",
+      "terms_to_check": "Check datasets and Open Government Licence notes",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "construction.records"
+        ],
+        "candidate_variable_tags": [
+          "planning_permission",
+          "construction",
+          "england"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "enso-paper",
+      "source_label": "Ropelewski and Halpert ENSO precipitation patterns",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "scientific paper",
+      "atlas_coverage_text": "Historical regions and seasons in the study",
+      "atlas_access_text": "Publisher/DOI route and open copy if available",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Historical teleconnection patterns; validate current/local conditions with gauges or reanalysis.",
+      "primary_source_url": "https://journals.ametsoc.org/abstract/journals/mwre/115/8/1520-0493_1987_115_1606_garspp_2_0_co_2.xml",
+      "terms_to_check": "Paper license separate from metadata",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "enso",
+          "climate",
+          "method"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "era5-land",
+      "source_label": "Copernicus ERA5-Land",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "modeled reanalysis",
+      "atlas_coverage_text": "Global land grid",
+      "atlas_access_text": "Climate Data Store account and terms",
+      "atlas_status": "next",
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "era5_csv"
+      ],
+      "scope_and_limit": "MVP accepts a dated archive export; no live CDS pull.",
+      "primary_source_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
+      "terms_to_check": "Dataset-specific license and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "weather.history",
+          "weather.extremes"
+        ],
+        "candidate_variable_tags": [
+          "reanalysis",
+          "temperature",
+          "precipitation",
+          "soil_water"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "europepmc",
+      "source_label": "Europe PMC REST",
+      "theme": "Published research and documents",
+      "atlas_evidence_type": "paper discovery",
+      "atlas_coverage_text": "Biomedical and health literature; useful for heat impacts",
+      "atlas_access_text": "Public API; open full text only when permitted",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Useful for heat-health studies and replication; don't infer patient-specific medical guidance.",
+      "primary_source_url": "https://europepmc.org/RestfulWebService",
+      "terms_to_check": "Per-work access and reuse",
+      "discovery_design": {
+        "role": "discovery",
+        "proposed_operation_families": [
+          "paper.search",
+          "paper.read"
+        ],
+        "candidate_variable_tags": [
+          "scholarly_metadata",
+          "open_access"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "faostat",
+      "source_label": "FAOSTAT",
+      "theme": "Land, soil and agriculture",
+      "atlas_evidence_type": "official statistics",
+      "atlas_coverage_text": "Country and administrative aggregates by series",
+      "atlas_access_text": "Public data/downloads",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "National or reported agricultural statistics; don't downscale to a farm.",
+      "primary_source_url": "https://www.fao.org/faostat/en/#data",
+      "terms_to_check": "FAO reuse conditions and acknowledgement",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "public_records.search"
+        ],
+        "candidate_variable_tags": [
+          "agriculture_statistics",
+          "fertilizer",
+          "crop"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "farmer-logs",
+      "source_label": "farmer-logs",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "local_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "farmer_db"
+      ],
+      "scope_and_limit": "Private field data; explicit field ID required.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "private_input",
+        "proposed_operation_families": [
+          "farm.history",
+          "farm.record"
+        ],
+        "candidate_variable_tags": [
+          "watering",
+          "harvest",
+          "fertilizer",
+          "pest",
+          "crop"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "firms",
+      "source_label": "NASA FIRMS",
+      "theme": "Fire and natural hazards",
+      "atlas_evidence_type": "active-fire detections",
+      "atlas_coverage_text": "Global satellite observations, sensor-dependent",
+      "atlas_access_text": "Area API MAP_KEY or available files",
+      "atlas_status": "v4",
+      "static_route": "credential_export",
+      "required_environment_variable_names": [
+        "FIRMS_MAP_KEY"
+      ],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Active fire detections, not a burned-area map.",
+      "primary_source_url": "https://firms2.modaps.eosdis.nasa.gov/api/area/",
+      "terms_to_check": "NASA data acknowledgements and terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "fire.detections"
+        ],
+        "candidate_variable_tags": [
+          "active_fire",
+          "thermal_anomaly"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "gbif",
+      "source_label": "GBIF occurrence data",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "biological records",
+      "atlas_coverage_text": "Global reporting with major sampling bias",
+      "atlas_access_text": "Public API; bulk download routes may require account",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Use occurrence evidence with date and precision; missing records do not prove species absence.",
+      "primary_source_url": "https://www.gbif.org/developer/summary",
+      "terms_to_check": "Per record/dataset license and sensitive occurrence rules",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "public_records.search"
+        ],
+        "candidate_variable_tags": [
+          "species_occurrence",
+          "biodiversity"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "gdas-alert",
+      "source_label": "GDACS",
+      "theme": "Fire and natural hazards",
+      "atlas_evidence_type": "alert discovery",
+      "atlas_coverage_text": "Global selected significant events",
+      "atlas_access_text": "Public feed/portal",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Event discovery, not proof of exact impact or a replacement for local authorities.",
+      "primary_source_url": "https://www.gdacs.org/",
+      "terms_to_check": "Check use of partner products",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "advisory.search"
+        ],
+        "candidate_variable_tags": [
+          "disaster_alert",
+          "hazard"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "gebco",
+      "source_label": "GEBCO bathymetry",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "reference raster",
+      "atlas_coverage_text": "Global seabed grid, unequal source quality",
+      "atlas_access_text": "Public grid releases",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Ocean depth reference, not real-time water level or navigational advice.",
+      "primary_source_url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+      "terms_to_check": "Dataset terms and credits; not for navigation",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "ocean.bathymetry"
+        ],
+        "candidate_variable_tags": [
+          "bathymetry",
+          "ocean_depth"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "gedi",
+      "source_label": "NASA GEDI",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "lidar samples and derived products",
+      "atlas_coverage_text": "Sampled ISS latitude band; not wall-to-wall footprints",
+      "atlas_access_text": "Earthdata access varies by product",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Canopy height, structure and some biomass estimates; verify metric, sampling and uncertainty.",
+      "primary_source_url": "https://gedi.umd.edu/data/download/",
+      "terms_to_check": "NASA product-specific citation",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "forest.structure"
+        ],
+        "candidate_variable_tags": [
+          "canopy_height",
+          "lidar",
+          "forest_structure"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "geoboundaries",
+      "source_label": "geoBoundaries gbOpen",
+      "theme": "Place and maps",
+      "atlas_evidence_type": "boundary",
+      "atlas_coverage_text": "Global administrative areas; municipal coverage varies",
+      "atlas_access_text": "Public API and files",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Country, admin level, geometry and boundary version, not legal cadastral evidence.",
+      "primary_source_url": "https://www.geoboundaries.org/api",
+      "terms_to_check": "Use gbOpen and check its license and release metadata",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "area.boundary"
+        ],
+        "candidate_variable_tags": [
+          "administrative_boundary",
+          "geometry"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "gfm",
+      "source_label": "Copernicus Global Flood Monitoring",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "observed flood mapping",
+      "atlas_coverage_text": "Observation coverage follows Sentinel-1",
+      "atlas_access_text": "Copernicus products; validate download path",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Event mapping with exclusion and likelihood/coverage layers; preserve unassessed class.",
+      "primary_source_url": "https://global-flood.emergency.copernicus.eu/general-information/global-flood-monitoring-gfm",
+      "terms_to_check": "Check emergency product use and credits",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "water.flood_mapping"
+        ],
+        "candidate_variable_tags": [
+          "flood_extent",
+          "radar"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "gfw-glad",
+      "source_label": "UMD GLAD / Global Forest Watch",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "classification and alerts",
+      "atlas_coverage_text": "Global tree cover loss; alert coverage depends on layer",
+      "atlas_access_text": "Selected open downloads and provider APIs",
+      "atlas_status": "next",
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "gfw_alerts_geojson"
+      ],
+      "scope_and_limit": "General area input; cocoa analytical alert exports have separate formats and access.",
+      "primary_source_url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "terms_to_check": "Check individual layers and access",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "forest.loss_alerts"
+        ],
+        "candidate_variable_tags": [
+          "forest_disturbance",
+          "tree_loss"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "ghcn",
+      "source_label": "NOAA GHCN-Daily",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "station measurements",
+      "atlas_coverage_text": "Worldwide stations with uneven coverage",
+      "atlas_access_text": "Bulk public data; CDO API uses token",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Daily max/min and precipitation; report station location, missing dates and quality flags.",
+      "primary_source_url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "terms_to_check": "Check station/producer attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "weather.history",
+          "weather.extremes"
+        ],
+        "candidate_variable_tags": [
+          "station",
+          "temperature",
+          "precipitation"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "ghsl-built",
+      "source_label": "European Commission GHSL Built-up Surface",
+      "theme": "Construction and cities",
+      "atlas_evidence_type": "modeled raster",
+      "atlas_coverage_text": "Global modeled epoch layers",
+      "atlas_access_text": "Public releases",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Long-term built-up change. Epoch models aren't a permit database or a live construction detector.",
+      "primary_source_url": "https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php",
+      "terms_to_check": "Check release and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "construction.footprints",
+          "land.cover"
+        ],
+        "candidate_variable_tags": [
+          "built_up",
+          "urban_change"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "glofas",
+      "source_label": "Copernicus GloFAS",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "model / forecast",
+      "atlas_coverage_text": "Global modeled river network",
+      "atlas_access_text": "Global Flood Awareness System and CDS routes",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "River-flow forecast or historical reanalysis; forecast is not confirmed flood extent.",
+      "primary_source_url": "https://global-flood.emergency.copernicus.eu/general-information/about-glofas",
+      "terms_to_check": "Copernicus data license and terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "water.flood_forecast"
+        ],
+        "candidate_variable_tags": [
+          "river_discharge",
+          "flood_forecast"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "google-maps",
+      "source_label": "Google Maps",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "reference link",
+      "atlas_coverage_text": "Global, varying underlying imagery date",
+      "atlas_access_text": "Maps URL; no key for link",
+      "atlas_status": "v4_limited",
+      "static_route": "v4_limited",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "View-only satellite link, not an input dataset or evidence timestamp.",
+      "primary_source_url": "https://developers.google.com/maps/documentation/urls/get-started",
+      "terms_to_check": "Do not assume imagery reuse, storage or redistribution rights",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "area.resolve"
+        ],
+        "candidate_variable_tags": [
+          "map_reference",
+          "place_search"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "gpm",
+      "source_label": "NASA GPM IMERG",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "combined rainfall estimates",
+      "atlas_coverage_text": "Broad global precipitation coverage; high-latitude and surface limitations vary",
+      "atlas_access_text": "Public catalog and mirrors; path varies",
+      "atlas_status": "next",
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "imerg_csv"
+      ],
+      "scope_and_limit": "MVP accepts a dated rainfall export; no live IMERG pull.",
+      "primary_source_url": "https://gpm.nasa.gov/data/imerg",
+      "terms_to_check": "NASA dataset citation and terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "weather.history",
+          "water.historical"
+        ],
+        "candidate_variable_tags": [
+          "precipitation",
+          "rainfall"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "grace",
+      "source_label": "NASA GRACE-FO",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "modeled water storage anomaly",
+      "atlas_coverage_text": "Global, coarse regional scale",
+      "atlas_access_text": "NASA/JPL portal and products",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Broad total-water-storage anomaly, not a well level or independent farm groundwater reading.",
+      "primary_source_url": "https://grace.jpl.nasa.gov/data/get-data/",
+      "terms_to_check": "Check processing center citation",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "water.storage_anomaly"
+        ],
+        "candidate_variable_tags": [
+          "water_storage_anomaly",
+          "regional_water"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "hls",
+      "source_label": "NASA Harmonized Landsat Sentinel-2",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "harmonized raster",
+      "atlas_coverage_text": "Global land, subject to observing and archive coverage",
+      "atlas_access_text": "Earthdata and public cloud copies",
+      "atlas_status": "next",
+      "static_route": "report_comparison",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Used for NDVI calibration comparison; not an Earth Monitor MVP layer.",
+      "primary_source_url": "https://hls.gsfc.nasa.gov/hls-data/",
+      "terms_to_check": "NASA source terms; check mirror conditions",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "vegetation.stats",
+          "vegetation.change"
+        ],
+        "candidate_variable_tags": [
+          "harmonized_reflectance",
+          "ndvi",
+          "vegetation"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "humanitarian",
+      "source_label": "Humanitarian Data Exchange",
+      "theme": "Published research and documents",
+      "atlas_evidence_type": "discovery and report context",
+      "atlas_coverage_text": "Country/disaster coverage varies",
+      "atlas_access_text": "Public catalog; individual data may have restrictions",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Find official/partner damage and exposure data; adoption does not independently confirm data quality.",
+      "primary_source_url": "https://data.humdata.org/",
+      "terms_to_check": "Per dataset terms; minimize sensitive individual data",
+      "discovery_design": {
+        "role": "discovery",
+        "proposed_operation_families": [
+          "public_records.search"
+        ],
+        "candidate_variable_tags": [
+          "humanitarian_reports",
+          "disaster_data"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "hydrosheds",
+      "source_label": "HydroSHEDS / HydroBASINS",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "reference vector/raster",
+      "atlas_coverage_text": "Global hydrographic products with Arctic and scale differences",
+      "atlas_access_text": "Public product downloads",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "River and catchment geometry; doesn't measure current depth, discharge or flooding.",
+      "primary_source_url": "https://www.hydrosheds.org/products",
+      "terms_to_check": "Per HydroSHEDS product terms and credit",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "water.watersheds"
+        ],
+        "candidate_variable_tags": [
+          "hydrography",
+          "watershed",
+          "drainage"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "ibtracs",
+      "source_label": "NOAA IBTrACS",
+      "theme": "Fire and natural hazards",
+      "atlas_evidence_type": "compiled observations",
+      "atlas_coverage_text": "Global tropical cyclone historical tracks",
+      "atlas_access_text": "Public files",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Past best-track data, not current official warnings or landfall forecasts.",
+      "primary_source_url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "terms_to_check": "Check product/agency attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "hazard.cyclone_history"
+        ],
+        "candidate_variable_tags": [
+          "tropical_cyclone",
+          "historical_track"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "icesat",
+      "source_label": "NASA ICESat-2",
+      "theme": "Cryosphere and geoscience",
+      "atlas_evidence_type": "lidar measurements",
+      "atlas_coverage_text": "Global along-track samples; product-dependent",
+      "atlas_access_text": "Earthdata Login/routes vary",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Elevation and ice/land measurements along tracks; not a complete wall-to-wall image.",
+      "primary_source_url": "https://icesat-2.gsfc.nasa.gov/",
+      "terms_to_check": "NASA product citation",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "cryosphere.altimetry"
+        ],
+        "candidate_variable_tags": [
+          "altimetry",
+          "elevation",
+          "ice"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "inpe-deter",
+      "source_label": "INPE DETER",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "rapid alert detection",
+      "atlas_coverage_text": "Brazilian monitoring areas",
+      "atlas_access_text": "Public data and alerts through INPE",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Recent alerts for investigation; not the official annual deforestation estimate.",
+      "primary_source_url": "https://data.inpe.br/biomasbr/en/deter-daily-monitoring-of-native-vegetation-suppression-and-degradation/",
+      "terms_to_check": "INPE dataset reuse and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "forest.loss_alerts"
+        ],
+        "candidate_variable_tags": [
+          "deforestation_alert",
+          "brazil"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "inpe-prodes",
+      "source_label": "INPE PRODES",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "annual deforestation mapping",
+      "atlas_coverage_text": "Brazilian monitoring areas; select Amazon release",
+      "atlas_access_text": "Public data and maps through INPE",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Official annual Brazilian deforestation series. Use its definition, year and region, not a pan-Amazon total.",
+      "primary_source_url": "https://data.inpe.br/biomasbr/en/prodes-annual-monitoring-of-native-vegetation-suppression/",
+      "terms_to_check": "INPE dataset reuse and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "forest.change"
+        ],
+        "candidate_variable_tags": [
+          "annual_deforestation",
+          "brazil"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "ipcc-atlas",
+      "source_label": "IPCC AR6 Interactive Atlas",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "assessment and scenarios",
+      "atlas_coverage_text": "Global modeled historical/future climate",
+      "atlas_access_text": "Public atlas, data and figure links",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Scenario and ensemble context, not deterministic neighborhood forecasts.",
+      "primary_source_url": "https://interactive-atlas.ipcc.ch/",
+      "terms_to_check": "IPCC and dataset-specific reuse terms",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "climate_scenarios",
+          "assessment"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "jrc-water",
+      "source_label": "JRC Global Surface Water v1.4",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "historical raster",
+      "atlas_coverage_text": "Historical global surface water observations",
+      "atlas_access_text": "Public data access; v4 uses Earth Engine auth in research mode",
+      "atlas_status": "v4_research",
+      "static_route": "research_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "This specific v4 route goes through Earth Engine; standalone JRC data rights and other routes are separate.",
+      "primary_source_url": "https://global-surface-water.appspot.com/",
+      "terms_to_check": "Cite JRC product and respect access route terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "water.historical"
+        ],
+        "candidate_variable_tags": [
+          "surface_water_occurrence",
+          "seasonality"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "landsat",
+      "source_label": "USGS Landsat Collection 2",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "measured raster",
+      "atlas_coverage_text": "Global land archive",
+      "atlas_access_text": "Selected COGs; access varies by mirror",
+      "atlas_status": "v4",
+      "static_route": "public_export",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Optical/thermal when available, with QA.",
+      "primary_source_url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+      "terms_to_check": "USGS open data; provider conditions vary",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "imagery.search",
+          "vegetation.stats",
+          "vegetation.change",
+          "heat.surface"
+        ],
+        "candidate_variable_tags": [
+          "optical_reflectance",
+          "thermal",
+          "ndvi"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "linz",
+      "source_label": "LINZ Aerial Imagery",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "aerial image",
+      "atlas_coverage_text": "New Zealand; acquisition and licensing by release",
+      "atlas_access_text": "LINZ data portal; API access path varies",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Detailed national and local aerial layers; obtain capture date, not portal publication date.",
+      "primary_source_url": "https://www.linz.govt.nz/products-services/data/types-linz-data/aerial-imagery",
+      "terms_to_check": "Check each release; attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "imagery.preview"
+        ],
+        "candidate_variable_tags": [
+          "aerial_imagery",
+          "new_zealand"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "local-farm-records",
+      "source_label": "local-farm-records",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "local_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "farmer_shop_records",
+        "farmer_advisories",
+        "fertilizer_statistics"
+      ],
+      "scope_and_limit": "Separate farmer, shop, and authority evidence.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "private_input",
+        "proposed_operation_families": [
+          "farm.history",
+          "advisory.search"
+        ],
+        "candidate_variable_tags": [
+          "fertilizer_inventory",
+          "local_advisory",
+          "farmer_log"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "local-portal",
+      "source_label": "National and municipal planning portals and capital-project registers",
+      "theme": "Construction and cities",
+      "atlas_evidence_type": "local evidence discovery",
+      "atlas_coverage_text": "Jurisdiction-specific; no global equivalent",
+      "atlas_access_text": "Search official planning, data portal, budget and environmental assessment sites",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Pay attention to project phase, application decision, inspections and actual works dates separately.",
+      "primary_source_url": "https://data.europa.eu/",
+      "terms_to_check": "Verify re-use and avoid unnecessary personal data",
+      "discovery_design": {
+        "role": "discovery",
+        "proposed_operation_families": [
+          "public_records.search",
+          "advisory.search"
+        ],
+        "candidate_variable_tags": [
+          "local_records",
+          "official_sources"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "mapbiomas-alert",
+      "source_label": "MapBiomas Alerta",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "alert validation",
+      "atlas_coverage_text": "Brazil",
+      "atlas_access_text": "Public maps and documentation",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Verified alert descriptions and method; not a point-by-point replacement for annual PRODES.",
+      "primary_source_url": "https://alerta.mapbiomas.org/en/metodo-mapbiomas-alerta/",
+      "terms_to_check": "Check reuse for maps/records",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "forest.loss_alerts"
+        ],
+        "candidate_variable_tags": [
+          "forest_loss_alert",
+          "validation"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "mapbiomas-amazon",
+      "source_label": "MapBiomas Amazonia",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "classified historical map",
+      "atlas_coverage_text": "Pan-Amazon regional initiative; coverage by release",
+      "atlas_access_text": "Maps, releases and metadata",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Long-term regional land-cover transitions; methods differ from PRODES.",
+      "primary_source_url": "https://www.raisg.org/en/project/mapbiomas-amazonia/",
+      "terms_to_check": "Check release attribution and license",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "forest.change",
+          "land.cover"
+        ],
+        "candidate_variable_tags": [
+          "amazon_land_cover",
+          "land_change"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "mapspam",
+      "source_label": "IFPRI MapSPAM",
+      "theme": "Land, soil and agriculture",
+      "atlas_evidence_type": "modeled raster",
+      "atlas_coverage_text": "Global modeled crop allocation",
+      "atlas_access_text": "Public map releases",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Estimated crop distribution for a base year; not live field classification.",
+      "primary_source_url": "https://www.mapspam.info/",
+      "terms_to_check": "Check release attribution and license",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "vegetation.crop_distribution"
+        ],
+        "candidate_variable_tags": [
+          "crop_distribution",
+          "modeled_area"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "mcd64a1",
+      "source_label": "NASA MODIS MCD64A1",
+      "theme": "Fire and natural hazards",
+      "atlas_evidence_type": "burned-area raster",
+      "atlas_coverage_text": "Global land, monthly composites",
+      "atlas_access_text": "Earthdata / selected public catalog routes",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Mapped burned area, different from FIRMS detections; small events may be missed.",
+      "primary_source_url": "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD64A1",
+      "terms_to_check": "NASA dataset terms and citation",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "fire.burned_area"
+        ],
+        "candidate_variable_tags": [
+          "burned_area",
+          "fire_history"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "microsoft-footprints",
+      "source_label": "microsoft-footprints",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "microsoft_buildings_geojson"
+      ],
+      "scope_and_limit": "Footprints alone are not evidence of construction activity.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "construction.footprints"
+        ],
+        "candidate_variable_tags": [
+          "building_geometry"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "mlab",
+      "source_label": "mlab",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "mlab_csv"
+      ],
+      "scope_and_limit": "Measurement samples do not prove universal service coverage.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "network.samples"
+        ],
+        "candidate_variable_tags": [
+          "network_measurement",
+          "speed"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "modis-viirs",
+      "source_label": "NASA MODIS / VIIRS",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "raster and browse",
+      "atlas_coverage_text": "Global regional-scale products",
+      "atlas_access_text": "NASA data or selected public copies; some products require Earthdata Login",
+      "atlas_status": "v4_limited",
+      "static_route": "public_export",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "MODIS index raster and VIIRS browse image are different evidence types.",
+      "primary_source_url": "https://nasa-gibs.github.io/gibs-api-docs/",
+      "terms_to_check": "Product-specific use and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "imagery.search",
+          "imagery.preview",
+          "vegetation.stats"
+        ],
+        "candidate_variable_tags": [
+          "vegetation_index",
+          "browse_imagery"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "naip",
+      "source_label": "USDA National Agriculture Imagery Program",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "aerial image",
+      "atlas_coverage_text": "United States; check state and acquisition year",
+      "atlas_access_text": "Federal catalog and public mirrors",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Sharp seasonal imagery; doesn't give global coverage or a current construction date.",
+      "primary_source_url": "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery",
+      "terms_to_check": "Check the distribution copy and credit",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "imagery.preview"
+        ],
+        "candidate_variable_tags": [
+          "aerial_imagery",
+          "united_states"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "nasa-power",
+      "source_label": "NASA POWER Daily",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "modeled series",
+      "atlas_coverage_text": "Global modeled point API",
+      "atlas_access_text": "Public keyless API",
+      "atlas_status": "v4",
+      "static_route": "public_pipeline",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Point climate variables used as context, not parcel-scale observations.",
+      "primary_source_url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "terms_to_check": "NASA provider credit; usage limits",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "weather.history"
+        ],
+        "candidate_variable_tags": [
+          "historical_weather",
+          "solar_radiation",
+          "temperature",
+          "precipitation"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "noaa-enso",
+      "source_label": "NOAA CPC ENSO Diagnostic Discussion",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "official bulletin",
+      "atlas_coverage_text": "Tropical Pacific state and published outlooks",
+      "atlas_access_text": "Public web bulletin",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Pin the issue date, observed phase and forecast probability separately. Do not assume one permanent index definition.",
+      "primary_source_url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+      "terms_to_check": "Cite issue date and applicable index",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "advisory.search"
+        ],
+        "candidate_variable_tags": [
+          "enso",
+          "climate_bulletin"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "noaa-ersst",
+      "source_label": "NOAA ERSST",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "historical SST reconstruction",
+      "atlas_coverage_text": "Global ocean climatology and monthly analysis",
+      "atlas_access_text": "Public NCEI products",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Sea surface anomalies and baseline; report product version, climatology and index calculation.",
+      "primary_source_url": "https://www.ncei.noaa.gov/products/extended-reconstructed-sst",
+      "terms_to_check": "NOAA data credit and version",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "ocean.history"
+        ],
+        "candidate_variable_tags": [
+          "sea_surface_temperature",
+          "enso"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "noaa-gfs",
+      "source_label": "NOAA Global Forecast System",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "forecast model",
+      "atlas_coverage_text": "Global grid",
+      "atlas_access_text": "Public data and catalog",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Forecast issued time and valid time must both be preserved.",
+      "primary_source_url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+      "terms_to_check": "NOAA and distribution terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "weather.forecast"
+        ],
+        "candidate_variable_tags": [
+          "numerical_forecast",
+          "temperature",
+          "wind",
+          "precipitation"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "noaa-oisst",
+      "source_label": "NOAA Optimum Interpolation SST",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "daily SST analysis",
+      "atlas_coverage_text": "Global ocean grid",
+      "atlas_access_text": "Public product files and services",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Sea surface temperature, not an air or ocean subsurface measurement.",
+      "primary_source_url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+      "terms_to_check": "NOAA dataset terms and acknowledgement",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "ocean.history"
+        ],
+        "candidate_variable_tags": [
+          "sea_surface_temperature",
+          "marine_heat"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "nsidc",
+      "source_label": "NSIDC Sea Ice Index",
+      "theme": "Cryosphere and geoscience",
+      "atlas_evidence_type": "measured/derived cryosphere",
+      "atlas_coverage_text": "Arctic and Antarctic",
+      "atlas_access_text": "Public data catalog and files",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Sea-ice extent/concentration reference; regional grid isn't navigation-grade.",
+      "primary_source_url": "https://nsidc.org/data/g02135",
+      "terms_to_check": "NSIDC product terms and citation",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "cryosphere.ice_snow"
+        ],
+        "candidate_variable_tags": [
+          "cryosphere",
+          "ice",
+          "snow"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "nyc-permits",
+      "source_label": "NYC DOB NOW Approved Permits",
+      "theme": "Construction and cities",
+      "atlas_evidence_type": "administrative record",
+      "atlas_coverage_text": "New York City",
+      "atlas_access_text": "NYC Open Data / Socrata",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Permit issuance does not prove construction started or finished; separate renewals and job/permit IDs.",
+      "primary_source_url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "terms_to_check": "Check dataset terms, schema and portal limits",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "construction.records"
+        ],
+        "candidate_variable_tags": [
+          "building_permits",
+          "new_york_city"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "oam",
+      "source_label": "OpenAerialMap",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "image discovery",
+      "atlas_coverage_text": "Patchy regional and event uploads",
+      "atlas_access_text": "Public API/catalog",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Sharper aerial/drone images where available; no consistent update schedule.",
+      "primary_source_url": "https://docs.openaerialmap.org/api/api/",
+      "terms_to_check": "Check each item's imagery license and attribution",
+      "discovery_design": {
+        "role": "discovery",
+        "proposed_operation_families": [
+          "imagery.search"
+        ],
+        "candidate_variable_tags": [
+          "open_imagery",
+          "aerial_survey"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "ookla",
+      "source_label": "ookla",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "ookla_csv"
+      ],
+      "scope_and_limit": "Commercial use requires authorized data; no noncommercial tiles in core.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "network.samples"
+        ],
+        "candidate_variable_tags": [
+          "network_speed",
+          "network_quality"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "openalex",
+      "source_label": "OpenAlex Works",
+      "theme": "Published research and documents",
+      "atlas_evidence_type": "paper discovery",
+      "atlas_coverage_text": "Global literature metadata; variable indexing",
+      "atlas_access_text": "API/key rules per current service",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Search place variants, topics, study dates and DOIs; retrieve linked work, not just abstract snippets.",
+      "primary_source_url": "https://help.openalex.org/api/",
+      "terms_to_check": "Metadata license is not full-text permission",
+      "discovery_design": {
+        "role": "discovery",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "scholarly_works",
+          "bibliography"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "openaq",
+      "source_label": "OpenAQ",
+      "theme": "Air and atmospheric composition",
+      "atlas_evidence_type": "station measurements",
+      "atlas_coverage_text": "Available monitoring stations; patchy worldwide",
+      "atlas_access_text": "API key and provider limits",
+      "atlas_status": "next",
+      "static_route": "credential_or_export",
+      "required_environment_variable_names": [
+        "OPENAQ_API_KEY"
+      ],
+      "accepted_export_input_keys": [
+        "openaq_snapshot"
+      ],
+      "scope_and_limit": "Ground station coverage and license vary.",
+      "primary_source_url": "https://docs.openaq.org/",
+      "terms_to_check": "Check origin, source license and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "air.ground"
+        ],
+        "candidate_variable_tags": [
+          "ground_station",
+          "pm25",
+          "pm10",
+          "no2"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "opencellid",
+      "source_label": "opencellid",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "credential_or_export",
+      "required_environment_variable_names": [
+        "OPENCELLID_API_KEY"
+      ],
+      "accepted_export_input_keys": [
+        "opencellid_csv",
+        "mcc_mnc_csv"
+      ],
+      "scope_and_limit": "API requires explicit opt-in; operator mapping alone is not a tower input.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "telecom.recorded_cells"
+        ],
+        "candidate_variable_tags": [
+          "recorded_cell_sites",
+          "radio_generation",
+          "operator"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "openmeteo",
+      "source_label": "Open-Meteo",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "forecast and reanalysis",
+      "atlas_coverage_text": "Global models; downscaled products vary by area",
+      "atlas_access_text": "Keyless noncommercial endpoint; other access terms separate",
+      "atlas_status": "v4_research",
+      "static_route": "research_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Excluded from the commercial core.",
+      "primary_source_url": "https://open-meteo.com/en/docs",
+      "terms_to_check": "Free hosted service noncommercial; attribution",
+      "discovery_design": {
+        "role": "provider_service",
+        "proposed_operation_families": [
+          "weather.forecast",
+          "weather.history"
+        ],
+        "candidate_variable_tags": [
+          "weather_forecast",
+          "reanalysis"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "openweather",
+      "source_label": "OpenWeather",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "forecast and conditions",
+      "atlas_coverage_text": "Global modeled or blended products",
+      "atlas_access_text": "Account API key and selected plan",
+      "atlas_status": "v4",
+      "static_route": "credential_or_export",
+      "required_environment_variable_names": [
+        "OPENWEATHER_API_KEY"
+      ],
+      "accepted_export_input_keys": [
+        "openweather_current",
+        "openweather_forecast"
+      ],
+      "scope_and_limit": "OPENWEATHERMAP_API_KEY is an alias; presence does not prove live access.",
+      "primary_source_url": "https://openweathermap.org/api",
+      "terms_to_check": "Check current plan, licensing and retention",
+      "discovery_design": {
+        "role": "provider_service",
+        "proposed_operation_families": [
+          "weather.current",
+          "weather.forecast"
+        ],
+        "candidate_variable_tags": [
+          "current_weather",
+          "temperature",
+          "humidity",
+          "wind",
+          "rain",
+          "forecast"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "opera-dist-alert",
+      "source_label": "opera-dist-alert",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "account_required_not_wired",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Earthdata access needed for analytical rasters; discovery does not count as a live layer.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "forest.loss_alerts",
+          "land.cover"
+        ],
+        "candidate_variable_tags": [
+          "land_disturbance",
+          "vegetation_change"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "opera-dswx",
+      "source_label": "NASA OPERA DSWx product suite",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "observed water classification",
+      "atlas_coverage_text": "Coverage varies by sensor and product",
+      "atlas_access_text": "Earthdata/mirrors; check exact product extent",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Water-extent product with quality masks; compare to normal water, don't label all mapped water a flood.",
+      "primary_source_url": "https://www.jpl.nasa.gov/go/opera/products/dswx-product-suite/",
+      "terms_to_check": "NASA dataset release and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "water.optical",
+          "water.change"
+        ],
+        "candidate_variable_tags": [
+          "surface_water_extent"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "osm-extracts",
+      "source_label": "OpenStreetMap / Geofabrik",
+      "theme": "Place and maps",
+      "atlas_evidence_type": "vector",
+      "atlas_coverage_text": "Global with varying completeness",
+      "atlas_access_text": "Regional downloads",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Roads and map features; edits aren't construction dates.",
+      "primary_source_url": "https://download.geofabrik.de/",
+      "terms_to_check": "ODbL attribution and redistribution obligations",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "area.boundary",
+          "construction.footprints"
+        ],
+        "candidate_variable_tags": [
+          "open_vector",
+          "building",
+          "roads"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "osm-footprints",
+      "source_label": "osm-footprints",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "export_input",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "osm_buildings_geojson"
+      ],
+      "scope_and_limit": "Prefer a licensed extract; MVP permits explicit one-off Overpass opt-in.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "construction.footprints"
+        ],
+        "candidate_variable_tags": [
+          "building_geometry"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "osm-geocoder",
+      "source_label": "Nominatim / OpenStreetMap",
+      "theme": "Place and maps",
+      "atlas_evidence_type": "geocoder",
+      "atlas_coverage_text": "Global; contributor coverage varies",
+      "atlas_access_text": "Public lookup for eligible low-volume use; self-host/provider for product",
+      "atlas_status": "v4",
+      "static_route": "operator_geocoder",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Use coordinates or an approved endpoint; do not use public Nominatim for unattended jobs.",
+      "primary_source_url": "https://operations.osmfoundation.org/policies/nominatim/",
+      "terms_to_check": "ODbL data; public endpoint has its own restrictions",
+      "discovery_design": {
+        "role": "provider_service",
+        "proposed_operation_families": [
+          "area.resolve"
+        ],
+        "candidate_variable_tags": [
+          "place_candidates",
+          "geocoding"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "overture",
+      "source_label": "Overture Maps Foundation",
+      "theme": "Place and maps",
+      "atlas_evidence_type": "vector",
+      "atlas_coverage_text": "Global with varying building and network coverage",
+      "atlas_access_text": "Open versioned GeoParquet releases",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Buildings, transport and places; footprint does not prove permit or occupancy.",
+      "primary_source_url": "https://docs.overturemaps.org/",
+      "terms_to_check": "Check each theme and attribution metadata",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "area.boundary",
+          "construction.footprints"
+        ],
+        "candidate_variable_tags": [
+          "open_map_vector",
+          "buildings"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "planet-edu",
+      "source_label": "Planet Education and Research",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "catalog and browse",
+      "atlas_coverage_text": "Global mission; approved account and scene entitlement determine access",
+      "atlas_access_text": "Approved institutional access and key",
+      "atlas_status": "v4_limited",
+      "static_route": "research_only",
+      "required_environment_variable_names": [
+        "PLANET_API_KEY"
+      ],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Approved entitlement required; no automatic ordering or activation.",
+      "primary_source_url": "https://www.planet.com/industries/education-and-research/",
+      "terms_to_check": "Noncommercial education/research terms; check sharing",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "imagery.search",
+          "imagery.preview"
+        ],
+        "candidate_variable_tags": [
+          "optical_imagery",
+          "entitlement"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "protected-planet",
+      "source_label": "Protected Planet / WDPCA",
+      "theme": "Forests, Amazon and biodiversity",
+      "atlas_evidence_type": "boundary records",
+      "atlas_coverage_text": "Global submitted protected-area records",
+      "atlas_access_text": "API token or downloads depending on access",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Legal designation context; mapped protection is not ecological condition or land tenure.",
+      "primary_source_url": "https://api.protectedplanet.net/documentation",
+      "terms_to_check": "Verify license for intended use and redistribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "area.protected_boundary"
+        ],
+        "candidate_variable_tags": [
+          "protected_area",
+          "biodiversity"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "psmsl",
+      "source_label": "PSMSL Tide Gauge Data",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "station measurements",
+      "atlas_coverage_text": "Global stations with gaps and datum issues",
+      "atlas_access_text": "Public data portal",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Long-term relative sea level; not a storm-surge forecast or absolute global mean.",
+      "primary_source_url": "https://psmsl.org/data/obtaining/",
+      "terms_to_check": "Credit PSMSL/provider and note dataset",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "ocean.sea_level"
+        ],
+        "candidate_variable_tags": [
+          "sea_level",
+          "tide_gauge"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "s1",
+      "source_label": "Copernicus Sentinel-1 RTC",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "measured raster",
+      "atlas_coverage_text": "Global mission footprint; uneven acquisitions and coverage",
+      "atlas_access_text": "Planetary Computer selected public RTC assets",
+      "atlas_status": "v4",
+      "static_route": "public_export",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Radar observation; not in itself a flood classifier.",
+      "primary_source_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
+      "terms_to_check": "Copernicus data terms and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "imagery.search",
+          "water.radar",
+          "water.change"
+        ],
+        "candidate_variable_tags": [
+          "radar",
+          "backscatter",
+          "surface_water"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "s2",
+      "source_label": "ESA Sentinel-2 Level-2A",
+      "theme": "Imagery and change",
+      "atlas_evidence_type": "measured raster",
+      "atlas_coverage_text": "Global mission footprint; local dates and cloud vary",
+      "atlas_access_text": "Public selected COG collections through AWS or Planetary Computer",
+      "atlas_status": "v4",
+      "static_route": "public_pipeline",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "core_json"
+      ],
+      "scope_and_limit": "Measured coverage, date, source and calibration are required.",
+      "primary_source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2",
+      "terms_to_check": "Copernicus data terms and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "imagery.search",
+          "imagery.preview",
+          "vegetation.stats",
+          "vegetation.change",
+          "water.optical"
+        ],
+        "candidate_variable_tags": [
+          "optical_reflectance",
+          "ndvi",
+          "surface_water"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "sentinel3",
+      "source_label": "sentinel3",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "public_catalog_keyed_raster",
+      "required_environment_variable_names": [
+        "CDSE_CLIENT_ID",
+        "CDSE_CLIENT_SECRET"
+      ],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Catalog without OAuth; surface-temperature raster requires OAuth.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "heat.surface"
+        ],
+        "candidate_variable_tags": [
+          "land_surface_temperature",
+          "sea_surface_temperature"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "sentinel5p",
+      "source_label": "Copernicus Sentinel-5P TROPOMI",
+      "theme": "Air and atmospheric composition",
+      "atlas_evidence_type": "atmospheric column",
+      "atlas_coverage_text": "Global swath instrument; retrieval masks vary",
+      "atlas_access_text": "Public metadata; v4 numeric export needs CDSE credentials",
+      "atlas_status": "v4_limited",
+      "static_route": "public_catalog_keyed_raster",
+      "required_environment_variable_names": [
+        "CDSE_CLIENT_ID",
+        "CDSE_CLIENT_SECRET"
+      ],
+      "accepted_export_input_keys": [
+        "tropomi_no2"
+      ],
+      "scope_and_limit": "Catalog without OAuth; NO2 column is not a surface concentration.",
+      "primary_source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-5p",
+      "terms_to_check": "Copernicus data and service terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "air.column"
+        ],
+        "candidate_variable_tags": [
+          "no2_column",
+          "atmospheric_composition"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "smithsonian-volc",
+      "source_label": "Smithsonian Global Volcanism Program",
+      "theme": "Cryosphere and geoscience",
+      "atlas_evidence_type": "compiled observations",
+      "atlas_coverage_text": "Global volcano and eruption catalog",
+      "atlas_access_text": "Public database and reports",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Historical eruptions and weekly context; local observatory is the live safety authority.",
+      "primary_source_url": "https://volcano.si.edu/",
+      "terms_to_check": "Use citation and confirm data terms",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "advisory.search"
+        ],
+        "candidate_variable_tags": [
+          "volcanic_activity",
+          "volcano_records"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "soilgrids",
+      "source_label": "ISRIC SoilGrids",
+      "theme": "Land, soil and agriculture",
+      "atlas_evidence_type": "modeled raster",
+      "atlas_coverage_text": "Global land model where mapped",
+      "atlas_access_text": "WCS subsets / official files",
+      "atlas_status": "v4",
+      "static_route": "public_pipeline",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Modeled bounded WCS estimates, not soil samples.",
+      "primary_source_url": "https://docs.isric.org/globaldata/soilgrids/",
+      "terms_to_check": "CC BY 4.0, credit ISRIC",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "soil.properties"
+        ],
+        "candidate_variable_tags": [
+          "modeled_soil_clay",
+          "sand",
+          "organic_carbon",
+          "ph",
+          "nitrogen",
+          "cec",
+          "bulk_density"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "starlink",
+      "source_label": "starlink",
+      "theme": "Agent runtime and MVP",
+      "atlas_evidence_type": null,
+      "atlas_coverage_text": null,
+      "atlas_access_text": null,
+      "atlas_status": null,
+      "static_route": "manual_address_check",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "starlink_json"
+      ],
+      "scope_and_limit": "Dated address-only check, not blanket area coverage.",
+      "primary_source_url": null,
+      "terms_to_check": null,
+      "discovery_design": {
+        "role": "manual_check",
+        "proposed_operation_families": [
+          "network.address_availability"
+        ],
+        "candidate_variable_tags": [
+          "satellite_internet",
+          "address_availability"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "swot",
+      "source_label": "NASA/CNES SWOT",
+      "theme": "Water, flood and drought",
+      "atlas_evidence_type": "water elevation / extent",
+      "atlas_coverage_text": "Sampled inland water and oceans; pass-dependent",
+      "atlas_access_text": "PO.DAAC and Earthdata",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Water elevation and extent where available; not continuous or suitable for every small stream.",
+      "primary_source_url": "https://podaac.jpl.nasa.gov/SWOT",
+      "terms_to_check": "NASA/CNES dataset terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "water.surface_elevation"
+        ],
+        "candidate_variable_tags": [
+          "surface_water_elevation",
+          "water_extent"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "urban-heat-paper",
+      "source_label": "Chakraborty and Lee urban heat island study",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "scientific paper",
+      "atlas_coverage_text": "Global cities in study",
+      "atlas_access_text": "DOI / author paper",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Methods reference for comparing urban and rural surface temperatures; not a fresh alert.",
+      "primary_source_url": "https://doi.org/10.1016/j.jag.2018.09.015",
+      "terms_to_check": "Full-text license separate from DOI metadata",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "urban_heat",
+          "method"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "us-building-survey",
+      "source_label": "US Census Building Permits Survey",
+      "theme": "Construction and cities",
+      "atlas_evidence_type": "official statistics",
+      "atlas_coverage_text": "United States; participating/geographic reporting levels",
+      "atlas_access_text": "Public aggregate files and tables",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "New residential units authorized; coarse context, not every project or actual start.",
+      "primary_source_url": "https://www.census.gov/construction/bps/index.html",
+      "terms_to_check": "US Census terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "construction.records"
+        ],
+        "candidate_variable_tags": [
+          "building_statistics",
+          "construction"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "usgs-quakes",
+      "source_label": "USGS ComCat and ShakeMap",
+      "theme": "Fire and natural hazards",
+      "atlas_evidence_type": "observations and modeled intensity",
+      "atlas_coverage_text": "Global earthquake catalog; seismic network/product coverage varies",
+      "atlas_access_text": "Public API and linked event products",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Magnitude is not local shaking, damage or casualty data; use ShakeMap with uncertainty if available.",
+      "primary_source_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "terms_to_check": "USGS and contributed data terms",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "public_records.search"
+        ],
+        "candidate_variable_tags": [
+          "earthquake",
+          "seismic_hazard"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "wapor",
+      "source_label": "FAO WaPOR",
+      "theme": "Land, soil and agriculture",
+      "atlas_evidence_type": "modeled geospatial agriculture",
+      "atlas_coverage_text": "Coverage and resolutions vary by WaPOR version and level",
+      "atlas_access_text": "Provider portal/API options",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Evapotranspiration and productivity; reference crops and scale, not farm yield guarantees.",
+      "primary_source_url": "https://www.fao.org/in-action/remote-sensing-for-water-productivity/wapor-data-access/en",
+      "terms_to_check": "Check release and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "water.evapotranspiration",
+          "vegetation.water_productivity"
+        ],
+        "candidate_variable_tags": [
+          "evapotranspiration",
+          "water_productivity"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "wdat-amazon",
+      "source_label": "World Weather Attribution Amazon drought analysis",
+      "theme": "Published research and documents",
+      "atlas_evidence_type": "event attribution",
+      "atlas_coverage_text": "Specified 2023 Amazon basin event and metrics",
+      "atlas_access_text": "Public study and methods",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Example of testing ENSO and warming separately; finding is event-specific, not a reusable label.",
+      "primary_source_url": "https://www.worldweatherattribution.org/climate-change-not-el-nino-main-driver-of-exceptional-drought-in-highly-vulnerable-amazon-river-basin/",
+      "terms_to_check": "Cite release, study geography and reported uncertainty",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "amazon",
+          "event_attribution",
+          "climate"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "wmo-enso",
+      "source_label": "WMO El Niño/La Niña Updates",
+      "theme": "Ocean, ENSO and climate",
+      "atlas_evidence_type": "official bulletin",
+      "atlas_coverage_text": "Global synthesis of ENSO monitoring",
+      "atlas_access_text": "Public publication series",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Second authoritative context and outlook; regional impacts are probabilistic.",
+      "primary_source_url": "https://public.wmo.int/publication-series/el-ninola-nina-updates",
+      "terms_to_check": "Cite date and publisher",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "advisory.search"
+        ],
+        "candidate_variable_tags": [
+          "enso",
+          "climate_bulletin"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "wmo-heat",
+      "source_label": "WMO Extreme Heat and local weather-agency alerts",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "guidance and advisories",
+      "atlas_coverage_text": "Global guidance; alerts are local",
+      "atlas_access_text": "Public agency websites, CAP where provided",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Use local thresholds and active warnings; don't issue safety advice from surface pixels.",
+      "primary_source_url": "https://public.wmo.int/themes/extreme-heat",
+      "terms_to_check": "Site terms; link to authoritative notices",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "advisory.search"
+        ],
+        "candidate_variable_tags": [
+          "heat_warning",
+          "guidance"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "worldbank",
+      "source_label": "World Bank Open Data",
+      "theme": "Published research and documents",
+      "atlas_evidence_type": "socioeconomic context",
+      "atlas_coverage_text": "Mainly country/aggregate series",
+      "atlas_access_text": "Public datasets and selected APIs",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Country context and development indicators; do not turn national rates into neighborhood measurements.",
+      "primary_source_url": "https://data.worldbank.org/",
+      "terms_to_check": "World Bank terms; check exceptions",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "public_records.search"
+        ],
+        "candidate_variable_tags": [
+          "socioeconomic_statistics"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "worldcover",
+      "source_label": "ESA WorldCover",
+      "theme": "Land, soil and agriculture",
+      "atlas_evidence_type": "classified raster",
+      "atlas_coverage_text": "Global land; fixed map years",
+      "atlas_access_text": "Public releases via ESA and mirrors",
+      "atlas_status": "v4",
+      "static_route": "public_pipeline",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [
+        "worldcover_geotiff"
+      ],
+      "scope_and_limit": "Static land cover; not recent forest loss.",
+      "primary_source_url": "https://worldcover.esa.int/en/data-access",
+      "terms_to_check": "CC BY 4.0; credit product",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "land.cover"
+        ],
+        "candidate_variable_tags": [
+          "land_cover",
+          "tree_cover",
+          "built_up"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "worldpop",
+      "source_label": "WorldPop",
+      "theme": "Construction and cities",
+      "atlas_evidence_type": "modeled population",
+      "atlas_coverage_text": "Global modeled population; product/date coverage varies",
+      "atlas_access_text": "Public gridded releases",
+      "atlas_status": "next",
+      "static_route": "catalog_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Exposure context; model outcome rather than current parcel occupancy or a household count.",
+      "primary_source_url": "https://www.worldpop.org/",
+      "terms_to_check": "Check product license and attribution",
+      "discovery_design": {
+        "role": "dataset",
+        "proposed_operation_families": [
+          "land.population"
+        ],
+        "candidate_variable_tags": [
+          "modeled_population"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "wwa-method",
+      "source_label": "World Weather Attribution methods",
+      "theme": "Heat and weather",
+      "atlas_evidence_type": "method and study discovery",
+      "atlas_coverage_text": "Global studies, event-specific",
+      "atlas_access_text": "Public publication list",
+      "atlas_status": "research",
+      "static_route": "context_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Attribution requires a studied event, observations and comparison with counterfactual conditions.",
+      "primary_source_url": "https://www.worldweatherattribution.org/methods/",
+      "terms_to_check": "Check each work's license",
+      "discovery_design": {
+        "role": "reference",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "weather_event_attribution",
+          "method"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    },
+    {
+      "source_id": "zenodo",
+      "source_label": "Zenodo",
+      "theme": "Published research and documents",
+      "atlas_evidence_type": "dataset/code discovery",
+      "atlas_coverage_text": "Global published research deposits",
+      "atlas_access_text": "Public metadata/records; access depends on record",
+      "atlas_status": "discovery",
+      "static_route": "discovery_only",
+      "required_environment_variable_names": [],
+      "accepted_export_input_keys": [],
+      "scope_and_limit": "Good for methods, supplementary spatial masks and data; deposit is not proof of peer review.",
+      "primary_source_url": "https://developers.zenodo.org/",
+      "terms_to_check": "Per-record license and version",
+      "discovery_design": {
+        "role": "discovery",
+        "proposed_operation_families": [
+          "paper.search"
+        ],
+        "candidate_variable_tags": [
+          "research_data",
+          "software",
+          "doi"
+        ]
+      },
+      "runtime_availability": "not_asserted_by_this_design",
+      "commercial_eligibility": "requires_operation_and_terms_review",
+      "requires_registry_enrichment": [
+        "geometry_coverage",
+        "temporal_coverage_and_delay",
+        "exact_product_revision",
+        "operation_request_schema",
+        "adapter_version",
+        "independence_lineage",
+        "rights_and_attribution",
+        "health_and_budget"
+      ]
+    }
+  ],
+  "discovery_acceptance_examples": {
+    "scope": "Six hand-authored structured intent examples against proposed tags of exact 106 descriptors; discovery-only, no LLM query expansion, real provider coverage, ranking/recall or execution evaluation. All runtime callability remains unasserted. Geography rule here narrow illustrative Ghana-vs-Brazil, not a real geographic index.",
+    "alias_demo": {
+      "rain": "precipitation",
+      "rainfall": "precipitation",
+      "ndvi": "vegetation_index",
+      "annual_deforestation": "forest_loss",
+      "deforestation_alert": "forest_loss",
+      "tree_loss": "forest_loss",
+      "forest_loss_alert": "forest_loss",
+      "recorded_cell_sites": "telecom",
+      "radio_generation": "telecom",
+      "network_speed": "network_quality",
+      "network_measurement": "network_quality"
+    },
+    "examples": [
+      {
+        "question": "Will rain wash off fertilizer tomorrow?",
+        "intent": {
+          "operations": [
+            "weather.forecast"
+          ],
+          "variables": [
+            "precipitation"
+          ],
+          "commercial": true
+        },
+        "require": [
+          "openweather",
+          "noaa-gfs"
+        ],
+        "exclude": [
+          "nasa-power",
+          "openmeteo"
+        ],
+        "candidates": [
+          {
+            "id": "noaa-gfs",
+            "route_status": "catalog_only",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.forecast"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "openweather",
+            "route_status": "credential_or_export",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.forecast"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          }
+        ]
+      },
+      {
+        "question": "Historical rainfall before October 2022 near Gaya",
+        "intent": {
+          "operations": [
+            "weather.history",
+            "water.historical"
+          ],
+          "variables": [
+            "precipitation"
+          ],
+          "commercial": true
+        },
+        "require": [
+          "nasa-power",
+          "chirps",
+          "gpm",
+          "era5-land"
+        ],
+        "exclude": [
+          "openweather",
+          "openmeteo"
+        ],
+        "candidates": [
+          {
+            "id": "chirps",
+            "route_status": "catalog_only",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "water.historical",
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "era5-land",
+            "route_status": "export_input",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "ghcn",
+            "route_status": "catalog_only",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "gpm",
+            "route_status": "export_input",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "water.historical",
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "nasa-power",
+            "route_status": "public_pipeline",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          }
+        ]
+      },
+      {
+        "question": "Why is my wheat drying after watering?",
+        "intent": {
+          "operations": [
+            "vegetation.stats",
+            "weather.history",
+            "water.evapotranspiration",
+            "farm.history"
+          ],
+          "variables": [
+            "vegetation_index",
+            "precipitation",
+            "evapotranspiration",
+            "watering"
+          ],
+          "commercial": true
+        },
+        "require": [
+          "s2",
+          "hls",
+          "nasa-power",
+          "wapor",
+          "farmer-logs"
+        ],
+        "exclude": [
+          "openmeteo"
+        ],
+        "candidates": [
+          {
+            "id": "chirps",
+            "route_status": "catalog_only",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "era5-land",
+            "route_status": "export_input",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "farmer-logs",
+            "route_status": "local_input",
+            "tags": [
+              "watering"
+            ],
+            "operation_families": [
+              "farm.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "ghcn",
+            "route_status": "catalog_only",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "gpm",
+            "route_status": "export_input",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "hls",
+            "route_status": "report_comparison",
+            "tags": [
+              "vegetation_index"
+            ],
+            "operation_families": [
+              "vegetation.stats"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "landsat",
+            "route_status": "public_export",
+            "tags": [
+              "vegetation_index"
+            ],
+            "operation_families": [
+              "vegetation.stats"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "modis-viirs",
+            "route_status": "public_export",
+            "tags": [
+              "vegetation_index"
+            ],
+            "operation_families": [
+              "vegetation.stats"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "nasa-power",
+            "route_status": "public_pipeline",
+            "tags": [
+              "precipitation"
+            ],
+            "operation_families": [
+              "weather.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "s2",
+            "route_status": "public_pipeline",
+            "tags": [
+              "vegetation_index"
+            ],
+            "operation_families": [
+              "vegetation.stats"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "wapor",
+            "route_status": "catalog_only",
+            "tags": [
+              "evapotranspiration"
+            ],
+            "operation_families": [
+              "water.evapotranspiration"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          }
+        ]
+      },
+      {
+        "question": "Cocoa deforestation after 2020 in Ghana",
+        "intent": {
+          "operations": [
+            "forest.loss_alerts",
+            "forest.change"
+          ],
+          "variables": [
+            "forest_loss"
+          ],
+          "commercial": true,
+          "country": "Ghana"
+        },
+        "require": [
+          "gfw-glad"
+        ],
+        "exclude": [
+          "inpe-deter",
+          "inpe-prodes",
+          "mapbiomas-alert",
+          "mapbiomas-amazon"
+        ],
+        "candidates": [
+          {
+            "id": "gfw-glad",
+            "route_status": "export_input",
+            "tags": [
+              "forest_loss"
+            ],
+            "operation_families": [
+              "forest.loss_alerts"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          }
+        ]
+      },
+      {
+        "question": "Why does my village have poor internet?",
+        "intent": {
+          "operations": [
+            "telecom.recorded_cells",
+            "network.samples",
+            "network.address_availability"
+          ],
+          "variables": [
+            "telecom",
+            "network_quality",
+            "satellite_internet"
+          ],
+          "commercial": true
+        },
+        "require": [
+          "opencellid",
+          "ookla",
+          "mlab",
+          "starlink"
+        ],
+        "exclude": [],
+        "candidates": [
+          {
+            "id": "mlab",
+            "route_status": "export_input",
+            "tags": [
+              "network_quality"
+            ],
+            "operation_families": [
+              "network.samples"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "ookla",
+            "route_status": "export_input",
+            "tags": [
+              "network_quality"
+            ],
+            "operation_families": [
+              "network.samples"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "opencellid",
+            "route_status": "credential_or_export",
+            "tags": [
+              "telecom"
+            ],
+            "operation_families": [
+              "telecom.recorded_cells"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "starlink",
+            "route_status": "manual_address_check",
+            "tags": [
+              "satellite_internet"
+            ],
+            "operation_families": [
+              "network.address_availability"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          }
+        ]
+      },
+      {
+        "question": "El Nino and rainfall context",
+        "intent": {
+          "operations": [
+            "advisory.search",
+            "ocean.history",
+            "paper.search"
+          ],
+          "variables": [
+            "enso"
+          ],
+          "commercial": true
+        },
+        "require": [
+          "noaa-enso",
+          "wmo-enso",
+          "noaa-ersst",
+          "enso-paper"
+        ],
+        "exclude": [],
+        "candidates": [
+          {
+            "id": "enso-paper",
+            "route_status": "context_only",
+            "tags": [
+              "enso"
+            ],
+            "operation_families": [
+              "paper.search"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "noaa-enso",
+            "route_status": "context_only",
+            "tags": [
+              "enso"
+            ],
+            "operation_families": [
+              "advisory.search"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "noaa-ersst",
+            "route_status": "catalog_only",
+            "tags": [
+              "enso"
+            ],
+            "operation_families": [
+              "ocean.history"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          },
+          {
+            "id": "wmo-enso",
+            "route_status": "context_only",
+            "tags": [
+              "enso"
+            ],
+            "operation_families": [
+              "advisory.search"
+            ],
+            "runtime_availability": "not_asserted_by_this_design"
+          }
+        ]
+      }
+    ]
+  }
+}

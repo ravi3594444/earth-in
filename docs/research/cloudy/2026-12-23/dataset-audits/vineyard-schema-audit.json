@@ -1,0 +1,35 @@
+{
+  "table_rows_with_dates": 288,
+  "numeric_swp_rows": 287,
+  "unique_measurement_keys": 287,
+  "experimental_units": 24,
+  "measurement_dates": {
+    "2020-05-23": 24,
+    "2020-06-17": 24,
+    "2020-07-03": 24,
+    "2020-07-19": 24,
+    "2020-07-26": 24,
+    "2020-08-04": 24,
+    "2020-08-12": 24,
+    "2021-06-11": 24,
+    "2021-06-27": 24,
+    "2021-07-13": 24,
+    "2021-07-30": 24,
+    "2021-08-06": 23
+  },
+  "ground_table_exact_label_matches": 287,
+  "scene_ids": 13,
+  "processed_after_acquisition": 13,
+  "swp_range_mpa": [
+    -2.212,
+    -0.8425
+  ],
+  "caution": "retrospective data; scene date and processing date must be separated; one vineyard only; repeated measurements are not independent farms",
+  "exact_acquisition_date_matches": 192,
+  "measurement_dates_without_exact_scene_date": [
+    "2020-08-12",
+    "2021-07-13",
+    "2021-07-30",
+    "2021-08-06"
+  ]
+}

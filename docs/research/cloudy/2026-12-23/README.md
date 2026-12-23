@@ -1,0 +1,37 @@
+# Cloudy / Earth-in production research — December 22–23, 2026
+
+This is the consolidated engineering and scientific research snapshot. It is not a release, production deployment or prediction certification. Original application code, CI and runtime configuration are untouched.
+
+## Read in this order
+
+1. [Production research report (PDF, 34 pages)](production-research-report.pdf) · [editable report and appendix (Markdown)](production-research-report.md).
+2. [Architecture v2 specification](architecture-v2.md) · [diagram](architecture-v2.svg). Persistent personal agent, ADK coordinator and specialist, durable jobs and sessions, typed tool discovery, evidence and claim validation.
+3. [106-record capability catalog design](capability-catalog-design.json). Includes currently limited, planned, reference-only and discovery entries. It is not 106 operational API tools.
+4. [Scientific validation plan](scientific-validation-plan-v1.md). Ground truth, leakage-safe evaluation, target-specific baselines, ablations, scale strategy; [CIMMYT wheat schema audit](dataset-audits/cimmyt-schema-audit.json) and [vineyard schema audit](dataset-audits/vineyard-schema-audit.json) from publisher originals. Raw field records and private locations are not included.
+5. [Fractional-pixel review](fractional-pixel-review.md). 66 offline geometry/mixed-signal cases; fractional area correct, no guarantee of clean spectral support.
+
+## Reproducible evidence packs
+
+| Pack | Actual scope |
+|---|---|
+| [Architecture offline proof](proofs/cloudy-architecture-offline-proof.zip) | Actual pinned ADK/FastAPI with scripted model and frozen data, negative controls, historical eligibility, schema/dispatch and memory checks |
+| [Spatial readiness proof](proofs/cloudy-spatial-readiness-proof.zip) | Original geometry and tile seam failures with synthetic/mock inputs; reducer metadata loss |
+| [Weather timing proof](proofs/cloudy-weather-timing-proof.zip) | Interval/day grouping, wrong-location/stale response and missing precip cases |
+| [Claim publication proof](proofs/cloudy-claim-publication-proof.zip) | False scripted statement admitted alongside authentic frozen receipt, isolated reference renderer |
+| [Fractional pixel proof](proofs/cloudy-fractional-pixel-proof.zip) | exactextract 0.3.0, independent geometric oracle, aligned QA mask, repeat and lint; synthetic, not a field trial |
+| [Live integration proof](proofs/cloudy-live-integration-proof.zip) | One staged Purnea real Helium/ADK/Earth-in/MNDWI report, 94.334 seconds; not production availability or load |
+| [Model services proof, public copy](proofs/cloudy-model-services-live-proof-public.zip) | MNDWI/SEN2SRLite/Prithvi staged service metrics; one deployment-only queue identifier redacted |
+
+Extract proofs into a **separate experiment directory**, not the application source tree. The ZIPs retain original scripts, data fixtures and outputs; use each README and the stated versions. For the architecture discovery test, also make the catalog JSON available at the filename/location described in its README. Do not execute the live proof scripts automatically; those may require configured keys or private test services. Never commit credentials. Public benchmark summaries are not ground truth for an individual farm.
+
+## Decisions from the review
+
+- Freeze the production architecture before implementation. Keep existing scientific services, not new model training for its own sake.
+- Start with a small set of verified capabilities; keep the full searchable catalog. Give cloud, water, soil, crop and advisory observations correct temporal and spatial support.
+- Consider fractional coverage as a candidate implementation, with native pixel suitability and field validation. No universal 4–8 pixel guarantee. EXIF does not prove photo authenticity.
+- Explore official IMD district advisories through a qualified adapter. Separate long-running child tasks from interactive worker capacity; cache immutable public source blocks without shared private AOI derivatives.
+- Enforce numeric and semantic publication constraints, not a keyword-only guard.
+- Current scientific validation: local wheat yield dataset has coarse coordinates, no direct plant-water labels; measured physiology dataset has genuine labels but is one vineyard and later processing revisions. No validated prospective drought risk claim.
+- Further experiments and implementation remain pending; do not merge or deploy assumptions.
+
+[SHA256 checksums](SHA256SUMS) for this snapshot.
