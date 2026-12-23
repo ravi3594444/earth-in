@@ -1,10 +1,11 @@
 30df8a35163cea4e54ba0a9354196c3d90b03ff7749c1335a876f01b377bf746  ./.gitattributes
-1cf2fd65d92a9a218c45d4d4379a2e9844c3242c73457e769ab6528448bbc54b  ./README.md
+c22f5af867065a1bc509b4267280c5496832f04d12fe724fcb6470b17aa70660  ./README.md
 9b4bc14fb6f9b60af21067f1be5ff7e73b9d83b734c6a7871d1a5ebfeea4db86  ./architecture-v2.md
 fff6d31dbb932b4634b02e07448783f5569ad60813b36927a1ad67bcf535bc76  ./architecture-v2.png
 37f9f470cd15550802f7e2e710df01d1b076be82ac14b85f81736fd2c5aa9646  ./architecture-v2.svg
 516facbf23a7f28883e691b688ca72f8cb7205329b0bc179979a96532b7d1467  ./capability-catalog-design.json
 6bba881c9d20e18ca498796521d8147c015d75c4a7d27d52966a2ab56789aaa2  ./cloudy-label-qualification-dec23.md
+9f4fb5be5d09e134e70e228f5559b2254e0fe343a02fd5aa163a6a6005f46e4f  ./cloudy-production-roadmap.md
 6a833ca064b96047b97663e47da818e180a570207a72d6c371444abd61fa58fe  ./dataset-audits/cimmyt-schema-audit.json
 cc308d31ebe6f7f409f423add4c9deb3cc6eb4beb2ff8f51cb9594aca2611b1e  ./dataset-audits/vineyard-schema-audit.json
 1f4912a9c06eb657dfbded4a7b84865f303a7a0bdc4572fee92451154ce69952  ./field-support/README.md

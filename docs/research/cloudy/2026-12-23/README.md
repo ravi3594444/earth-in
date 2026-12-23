@@ -14,6 +14,8 @@ This is the consolidated engineering and scientific research snapshot. It is not
 
 7. [Ground reference / archive qualification](cloudy-label-qualification-dec23.md). Bihar trial/survey permissions, Bushland maize physical-label access and actual STAC date counts, predeclared retrospective split. No model scores.
 
+8. [Production execution roadmap](cloudy-production-roadmap.md). Engineering and scientific work tracks, dependencies, acceptance criteria, staged rollout and first implementation ticket.
+
 ## Reproducible evidence packs
 
 | Pack | Actual scope |
