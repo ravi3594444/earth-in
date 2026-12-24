@@ -28,3 +28,11 @@ This package supersedes the implementation *ordering* in the earlier roadmap, no
 ## Independent review follow-up
 
 [Seven review gaps, tested and dispositioned](12-REVIEW-ADDENDUM.md) · [reproducible follow-up proof](cloudy-review-gap-proof-dec24.zip). Equal timestamps fixed in pinned ADK; two-sided writes/FK/reset and extra numerical/CI mutants tested. NOCA remains research-only outside P0; no production changes.
+
+## Latest decisions and harness design (Dec 24, 17:50 IST)
+Read [DECISIONS.md](DECISIONS.md) before changing implementation. It records
+owner direction, especially the legacy Vercel 210-second cap being **not** a
+Cloudy research lifetime. [RUNTIME-RELIABILITY.md](RUNTIME-RELIABILITY.md)
+adds the proposed durable task policy, anti-loop/recovery, context and
+test/evaluation plan. Codex implements; Bul reviews. No managed DB, migration,
+main merge or production deployment authorized by these documents.

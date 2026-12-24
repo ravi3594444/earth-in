@@ -1,0 +1,52 @@
+# DECISIONS.md — Cloudy project decision register
+Owner: Ravi / Alex. Last updated 2026-12-24 17:50 IST.
+This is a living engineering decision log, not a new implementation branch.
+Keep it versioned and read it before changing architecture. Record new
+decisions with date, rationale, consequences and superseded decision where
+applicable. Do not silently revive older design assumptions. Owner-confirmed
+direction is distinguished from proposed policy; unresolved choices stay open.
+
+## Accepted product and architecture decisions
+
+| ID / date | Decision | Why / consequences |
+|---|---|---|
+| D01 / Dec 18–24 | Cloudy is a personal always-available Earth assistant for farmers, not a fixed Purnea satellite report. One main chat, explicit subchats, user-authorized farm memories and research. | Ordinary chat works without a farm or NDVI. Global area discovery, capability-dependent evidence; first controlled observation pilot Bihar/eastern India. |
+| D02 / Dec 18–24 | Use Google ADK as the primary agent framework. Helium as intended lead, DeepSeek as bounded specialist for research/technical work. | Preserve provider adapters and test actual model IDs/signature continuation. No LangGraph. No claim of model quality from fixture tests. |
+| D03 / Dec 18–24 | Use Pydantic as typed validation layer across tools, storage contracts, receipts and outputs. | It complements ADK. PydanticAI is a competing runtime framework, not an additional required main loop. |
+| D04 / Dec 22–24 | Backend owns durable jobs and agent control; Vercel hosts the frontend. SSE journal replay for progress, WebSocket only if real two-way need emerges. | **The old 210-second report limit is a legacy Vercel-proxy workaround, not the Cloudy agent lifetime.** No long-running proxy request. Return accepted run ID quickly; closing the app/disconnecting must not terminate research. Task-specific configurable budgets, not 210 seconds for every task. Supersedes legacy timeout behavior in cli.py. |
+| D05 / Dec 22–24 | PostgreSQL durable application state and isolated ADK session storage; separate app/ADK principals, tenant composite keys, FORCE RLS. Managed database provider deferred by owner on Dec 24. | Do not provision DB without later decision. PG16-compatible SQL recommended until matrix verified. No giant in-memory user state, duplicate DB layer or default need for Redis/Kafka. |
+| D06 / Dec 22–24 | Call sources by capabilities; searchable catalog, load on demand. Separate typed adapters with credentials held only by backend. | 106 discovery records, not 106 activated live sources. Agent sees need-specific evidence, not raw firehose; source status/license/availability explicit. |
+| D07 / Dec 22–24 | Earth-in computes deterministic measurements, Cloudy interprets qualified evidence. | Observation-only pilot; no disease, crop stress, yield, confirmed flood from optical candidate, fertilizer/irrigation prescription or prediction until independent validation. Native support and exact area version, no universal 0.25ha threshold. |
+| D08 / Dec 22 | SEN2SRLite is visual preview enhancement only; Prithvi complements MNDWI for water candidates. | No synthetic sharper pixel as physical observation. Actual Sentinel-1/baseline corroboration before claiming newly flooded area. Keep existing HF workers, no new service/resource spending without approval. |
+| D09 / Dec 22 | Google Maps JS + Places API New for production map/navigation/search only; never a source of scientific measurements. Production key restricted to domain/APIs. | Map drawing and place lookup separate from satellite pipeline. Commercial source licenses checked; no GEE/Open-Meteo non-commercial free tier in commercial core. |
+| D10 / Dec 22–24 | Always-on means event-driven, not a model continuously thinking. | Incoming message, scheduled user-authorized watch or meaningful job event wakes the runner. No idle model-token loop or polling every few seconds for a child. |
+| D11 / Dec 24 | Design before build; owner B/P/C quality rules, positive AND negative tests, named failing assertion, isolated mutation proof, lint. | No green-by-removing-tests, fake live result, unverified rollout, or mutation on live data. Research-only branch has archived receipts. |
+| D12 / Dec 24 | Owner approved T0–T3 work with ADK main. NOCA is not initial Cloudy dependency; study its planning/recovery/audit and evaluate isolated specialist later. | No second overlapping harness, no NOCA/OpenShell/PydanticAI production dependency without later ADR and live comparison. |
+| D13 / Dec 24 16:04 | Approved initial implementation on separate branch; choose database later. | Foundation head fe50dff985bc5b66fe1e369184397353272bc8ac7a1c41bfd2fc9d8a6b1c48bc, 119 cases passed, 10 local critical mutation kills. Main unchanged. |
+| D14 / Dec 24 17:35–17:42 | Codex owns further implementation, including the entire UI and backend. Bul owns research, design, acceptance and independent validation, no implementation edits/pushes. | Single strong owner on shared core, routine metadata/docs/isolated adapters can be separated after contracts mature. No merges or production changes without owner approval. |
+| D15 / Dec 24 17:45–17:50 | Design the *Cloudy-specific harness* around ADK before runner implementation, and refine with repeated trials. Reuse tested framework features; don't write a generic second agent loop. | Add durable policy, budget/deadline enforcement across restarts/children, permission/loop detection, progress, checkpoints, uncertainty/recovery, evidence publication, and quality evaluation. Harness needs repeatable evidence/fault trials, not a one-shot green test or claim of perfection. |
+
+## Decisions still open / not silently decided
+- Target managed PostgreSQL provider/version, pool mode, credentials, backup,
+  auth provider and production network/security topology. No unrelated
+  database reuse. Actual PG16/17 validation still pending.
+- Measured task policies (deadline, model calls, tokens, cost, tool attempts,
+  queue and concurrency). Use versioned class-specific settings; derive
+  exact values from pilot tests and owner-approved budget. Don't infer
+  authorization to spend because a model is available.
+- Live Helium/DeepSeek provider contract results and model fallback behavior,
+  browser worker selection and actual reliability. NOCA optional later.
+- Actual scientific field-support thresholds, farmer labels and independent
+  predictive evaluation. Native geometry/QA determines eligibility.
+- Product launch and pricing for B2B; observation-only farmer pilot first.
+- Frontend design refinement by Codex after backend/runtime contracts, not
+  a new UI rewrite at this stage.
+
+## Rule for subsequent changes
+Append a decision record: date, decision source (owner or proposed), options,
+selected choice, why, implications, affected specs/tests, superseded ID
+(if any), status (proposed/accepted/superseded). Do not edit away history
+to make a later choice appear original. AGENTS.md/HANDOFF.md should reference
+this register. See [RUNTIME-RELIABILITY.md](RUNTIME-RELIABILITY.md) for the
+specific new harness design gate; it is a proposed implementation spec,
+not proof that the runtime is built.
