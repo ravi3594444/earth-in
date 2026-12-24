@@ -6,3 +6,6 @@ backend/frontend/
 
 /node_modules
 /backend/frontend
+
+/playwright-report/
+/test-results/

@@ -10,3 +10,16 @@ Until these are set, the frontend won't run a live report. Maps and illustrative
 
 ## Hugging Face (Python only)
 Deploy `backend/` as the root of a Private Docker Space on port 7860. Runtime secrets: `GEMINI_API_KEY` and `OPENWEATHER_API_KEY`. The Docker image serves health and JSON API routes only; no React bundle. No provider secrets belong in Git.
+
+### Contributor checks
+
+From this directory run `npm ci --ignore-scripts`, `npm run lint`,
+`npm test`, and `npm run build`. Install the Chromium test browser with
+`npx playwright install chromium`, then run `npm run test:e2e`.
+The desktop and phone-size browser scenarios intercept the report endpoint;
+they do not send credentials or incur provider charges. For Python, run
+`ruff check --select E9,F63,F7,F82 .` and `python -m unittest discover -q`
+from `backend/` after installing `requirements.txt`.
+
+The pilot code is not stored across refreshes. Canceling access keeps the draft.
+Do not add browser-native `prompt()` back to the React UI: the lint gate rejects it.

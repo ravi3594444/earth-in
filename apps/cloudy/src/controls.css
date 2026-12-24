@@ -117,3 +117,5 @@
   .workspace.sidebar-collapsed{--sidebar:0px;grid-template-columns:0 minmax(0,1fr)}
   .workspace.sidebar-collapsed > #earth-sidebar{display:none}
 }
+
+.retry-report {display:block;margin:8px auto 18px;padding-inline:16px}

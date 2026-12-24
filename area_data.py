@@ -6,7 +6,6 @@ import json
 import math
 import os
 from pathlib import Path
-import re
 import sqlite3
 import sys
 import tempfile
@@ -183,7 +182,8 @@ def analysis_grid(ring, resolution, crs="EPSG:6933"):
         w0=math.floor(w/step)*step
         n0=math.ceil(n/step)*step
         shape=(math.ceil((n0-s)/step),math.ceil((e-w0)/step))
-        if math.prod(shape)<=2_000_000: break
+        if math.prod(shape)<=2_000_000:
+            break
         step+=10
     transform=from_origin(w0,n0,step,step)
     aoi=polygon_mask(projected,shape,transform)
@@ -203,9 +203,11 @@ def stac_items(session, bbox, start, end, limit=36, collection=S2, *, catalog=No
     for _ in range(3):
         data=get_json(session,url,query,"Satellite STAC catalog")
         result.extend(f for f in data.get("features",[]) if f.get("id") not in seen and not seen.add(f.get("id")))
-        if len(result)>=limit: break
+        if len(result)>=limit:
+            break
         links=[link["href"] for link in data.get("links",[]) if link.get("rel")=="next" and link.get("method","GET")=="GET"]
-        if not links or urlsplit(links[0]).scheme!="https" or urlsplit(links[0]).netloc!=urlsplit(catalog).netloc: break
+        if not links or urlsplit(links[0]).scheme!="https" or urlsplit(links[0]).netloc!=urlsplit(catalog).netloc:
+            break
         url,query=links[0],None
     return sorted(result,key=lambda f:(f["properties"].get("datetime") or f["properties"].get("end_datetime") or ""),reverse=True)[:limit]
 
@@ -290,7 +292,11 @@ def optical_arrays(scl,red,nir,aoi,radd,nadd,quant):
     physical_red=(red+radd)/quant
     physical_nir=(nir+nadd)/quant
     denominator=physical_nir+physical_red
-    valid=land & np.isfinite(denominator) & (red>0) & (nir>0) & (denominator>0)
+    # Keep signed calibrated reflectance intact; vegetation NDVI requires
+    # nonnegative bands. Reject reserved UInt16 saturation even if SCL says clear.
+    valid=(land & np.isfinite(denominator) & (red>0) & (nir>0)
+           & (red!=65535) & (nir!=65535) & (physical_red>=0)
+           & (physical_nir>=0) & (denominator>0))
     ndvi=np.full(aoi.shape,np.nan,dtype="float32")
     np.divide(physical_nir-physical_red, denominator, where=valid, out=ndvi)
     ndvi[~np.isfinite(ndvi)|(ndvi < -1)|(ndvi > 1)]=np.nan
@@ -322,7 +328,8 @@ def satellite(session,area,ring,args,now,out=None):
     signed=EarthSearchAssets(session) if use_aws else SignedAssets(session)
     scan_deadline=time.monotonic()+180
     for f in items:
-        if time.monotonic()>=scan_deadline: break
+        if time.monotonic()>=scan_deadline:
+            break
         date_iso=f["properties"].get("datetime")
         cloud=f["properties"].get("eo:cloud_cover")
         row={"id":f["id"],"captured_at":date_iso,"tile_cloud_pct":cloud}
@@ -376,10 +383,13 @@ def satellite(session,area,ring,args,now,out=None):
                 missing=[]
                 if args.all_sentinel2_bands:
                     for band in ("B01","B02","B03","B05","B06","B07","B8A","B09","B11","B12"):
-                        try: raw[band]=signed.raster(f,band,grid,"float32",float("nan"))
-                        except (DataError,KeyError): missing.append(band)
+                        try:
+                            raw[band]=signed.raster(f,band,grid,"float32",float("nan"))
+                        except (DataError,KeyError):
+                            missing.append(band)
                 optical_exports(out,source,scl,aoi,grid,ndvi,rgb,raw,args.green_threshold)
-                if missing: out.record("sentinel2_bands",status="partial",unavailable_bands=missing)
+                if missing:
+                    out.record("sentinel2_bands",status="partial",unavailable_bands=missing)
                 out.record("sentinel2_bands",calibration_B04_B08=best["calibration"],
                            note="L2A BOA source bands; B10 is not included. Only B04/B08 calibration is decoded in this report.")
             row["decision"]="selected for NDVI"
@@ -401,7 +411,8 @@ def soil_point(session, area):
     result={}
     for layer in payload.get("properties",{}).get("layers",[]):
         k=layer.get("name")
-        if k not in SOIL: continue
+        if k not in SOIL:
+            continue
         depth=next((d for d in layer["depths"] if d["label"]=="0-5cm"),None)
         value=depth["values"]["mean"] if depth else None
         factor=layer["unit_measure"]["d_factor"]
@@ -476,15 +487,18 @@ def soil_data(session,area,ring,point_check,out=None):
         reason=str(exc) if isinstance(exc,DataError) else f"Invalid SoilGrids response ({type(exc).__name__})"
         record={"status":"insufficient_data","reason":reason}
     if point_check or record["status"]!="ok":
-        try: record["center_point_rest"]=soil_point(session,area)
+        try:
+            record["center_point_rest"]=soil_point(session,area)
         except (DataError,KeyError,ValueError,TypeError) as exc:
             record["center_point_rest"]={"status":"unavailable","reason":str(exc) if isinstance(exc,DataError) else "Invalid SoilGrids REST response"}
     return record
 
 def weather(session, area, skip, out=None):
-    if skip: return {"status":"skipped","reason":"Weather was disabled for this run."}
+    if skip:
+        return {"status":"skipped","reason":"Weather was disabled for this run."}
     key=os.getenv("OPENWEATHER_API_KEY") or os.getenv("OPENWEATHERMAP_API_KEY")
-    if not key: return {"status":"skipped","reason":"OPENWEATHER_API_KEY is not set."}
+    if not key:
+        return {"status":"skipped","reason":"OPENWEATHER_API_KEY is not set."}
     lat,lon=area["center"]
     params={"lat":lat,"lon":lon,"appid":key,"units":"metric"}
     base="https://api.openweathermap.org/data/2.5/"
@@ -518,16 +532,19 @@ def make_summary(area,veg,water,soil,w):
     if veg["status"]=="ok":
         bits.append(f"On {veg['captured_at'][:10]}, mean NDVI was {veg['mean_ndvi']:.3f}; "
                     f"{veg['green_pct']:.1f}% of usable land met the green threshold ({veg['green_threshold_ndvi']:.2f})")
-    else: bits.append("NDVI insufficient")
+    else:
+        bits.append("NDVI insufficient")
     if water["status"]=="ok":
         phrase=(f"surface water covered {water['water_pct_of_observed']:.2f}% of the observed area"
                 if water["present"] else "no surface water was detected in observed cells")
         bits.append(f"On {water['captured_at'][:10]}, {phrase} ({water['area_observed_pct']:.1f}% assessed); flooding not determined")
-    else: bits.append("surface water insufficient; flooding not determined")
+    else:
+        bits.append("surface water insufficient; flooding not determined")
     if soil["status"]=="ok":
         p=soil["properties"]
         bits.append(f"Modeled topsoil: clay {p['clay']['mean']:.1f}%, sand {p['sand']['mean']:.1f}%, organic carbon {p['soc']['mean']:.1f} g/kg")
-    else: bits.append("area topsoil unavailable")
+    else:
+        bits.append("area topsoil unavailable")
     bits.append("Weather: "+ (f"{w['current']['temperature_c']:.1f}°C at the area center; five-day forecast included"
                              if w["status"]=="ok" else w["reason"].rstrip(".")))
     return ". ".join(bits)+"."
@@ -652,9 +669,11 @@ def main():
                     f.write(encoded)
                 os.replace(temp,args.out)
             finally:
-                if temp and temp.exists(): temp.unlink()
+                if temp and temp.exists():
+                    temp.unlink()
             print(result["summary"])
-        else: print(encoded,end="")
+        else:
+            print(encoded,end="")
         return 0 if result["status"]=="ok" else 3
     except (DataError,OSError,sqlite3.Error,KeyError,ValueError) as exc:
         print(f"area-data: {exc if isinstance(exc,DataError) else type(exc).__name__}",file=sys.stderr)
