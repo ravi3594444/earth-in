@@ -1,5 +1,5 @@
 # DECISIONS.md — Cloudy project decision register
-Owner: Ravi / Alex. Last updated 2026-12-24 22:49 IST.
+Owner: Ravi / Alex. Last updated 2026-12-24 22:50 IST.
 This is a living engineering decision log, not a new implementation branch.
 Keep it versioned and read it before changing architecture. Record new
 decisions with date, rationale, consequences and superseded decision where
@@ -29,6 +29,8 @@ direction is distinguished from proposed policy; unresolved choices stay open.
 | D16 / Dec 24 22:19 | Reject Hermes as Cloudy's shared multi-user production harness. A personal agent must be a session/state identity on shared, authenticated infrastructure, not a long-lived per-farmer desktop/server. | Hermes documents profiles as a shared OS trust boundary; separate OS users/containers would be necessary for unrelated users. Evaluate shared-service runtimes (Agno AgentOS, Mastra, Pi Durable, Pydantic Harness, current ADK); no framework migration approved. Keep isolated specialist workers optional. |
 
 | D17 / Dec 24 22:49 | Owner approved trial of Agno AgentOS plus Pydantic. Evaluate Agno's native agent/runtime with common Pydantic typed evidence contracts, and Pydantic AI Harness as a competing execution engine (or separately bounded worker only if explicitly justified). | Do not nest two redundant agent loops or assume native PydanticAI-in-AgentOS availability. No production framework replacement yet. Existing ADK control remains; select after matched fault, scope, recovery, cost and scientific evidence gates. |
+
+| D18 / Dec 24 22:50 | Owner clarified the proposed layered trial: Agno AgentOS for service/API, queue, sessions, child-job orchestration and streaming; Pydantic AI Harness for the core model/tool loop and reusable safety/context capabilities; Pydantic schemas for scientific contracts. | Supersedes D17's side-by-side interpretation, not the production ADR. Prove the external-agent adapter against pinned packages, avoid duplicate loops/queues/memory authorities, and gate migration on fault and isolation tests. ADK remains control; no implementation changes until Codex follows approved spec. |
 
 ## Decisions still open / not silently decided
 - Target managed PostgreSQL provider/version, pool mode, credentials, backup,
