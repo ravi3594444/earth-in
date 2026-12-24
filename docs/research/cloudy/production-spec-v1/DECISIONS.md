@@ -34,6 +34,8 @@ direction is distinguished from proposed policy; unresolved choices stay open.
 
 | D19 / Dec 24 23:02 | Owner permits ongoing DeepSeek V4.1 Flash 1214 test-only calls using the already-limited AI/ML API credential, total provider ceiling USD 0.50, not per-test. | Use bounded, meaningful evaluation without repeatedly asking; track provider responses, token counts and conservative cost estimates, stop if cap/credit/rate error; do not claim actual charges absent billing receipt or add funds. No production data/keys or deploy authorization. Keep credential out of repository and logs. |
 
+| D20 / Dec 24 23:08 | Owner reaffirmed that a successful DeepSeek benchmark is not production acceptance; use the capped allowance for meaningful distinct trials and follow opposite-path, deliberate-break, lint and real-app proof discipline. | Require named deterministic assertions: legitimate path passes, prohibited path fails; plant a bug, demonstrate failure, restore and rerun; maintain a release gate matrix and record actual runtime evidence, not model self-report. Queue crash proof in [AGNO-PYDANTIC-QUEUE-CRASH-DEC24.md](AGNO-PYDANTIC-QUEUE-CRASH-DEC24.md) and issue #7 blocks migration until durable effects, budgets and checkpoints pass product tests. |
+
 ## Decisions still open / not silently decided
 - Target managed PostgreSQL provider/version, pool mode, credentials, backup,
   auth provider and production network/security topology. No unrelated
