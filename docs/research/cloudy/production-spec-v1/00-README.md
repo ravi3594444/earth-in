@@ -24,3 +24,7 @@ Status: proposed design + verified pre-build tests. No production code, deployme
 - [All earlier reproducible proofs](../2026-12-23/README.md#reproducible-evidence-packs)
 
 This package supersedes the implementation *ordering* in the earlier roadmap, not the source measurements. If contradictions arise, data/claim admission and user privacy take precedence. No production readiness claim. A new model/harness is an optional dependency behind an adapter, not a reason to redesign the product.
+
+## Independent review follow-up
+
+[Seven review gaps, tested and dispositioned](12-REVIEW-ADDENDUM.md) · [reproducible follow-up proof](cloudy-review-gap-proof-dec24.zip). Equal timestamps fixed in pinned ADK; two-sided writes/FK/reset and extra numerical/CI mutants tested. NOCA remains research-only outside P0; no production changes.
