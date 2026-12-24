@@ -36,3 +36,8 @@ Cloudy research lifetime. [RUNTIME-RELIABILITY.md](RUNTIME-RELIABILITY.md)
 adds the proposed durable task policy, anti-loop/recovery, context and
 test/evaluation plan. Codex implements; Bul reviews. No managed DB, migration,
 main merge or production deployment authorized by these documents.
+
+### Evening verification
+[HARNESS-FAULT-REVIEW-DEC24.md](HARNESS-FAULT-REVIEW-DEC24.md) documents
+the verified legacy loop and pinned nested ADK cap contract with test
+receipts and new H01–H07 acceptance cases. Application branch is unchanged.

@@ -248,3 +248,13 @@ still pending beyond foundation.
   [LISTEN](https://www.postgresql.org/docs/16/sql-listen.html),
   [NOTIFY](https://www.postgresql.org/docs/16/sql-notify.html): queue claims,
   commit-based wakeups; durable table replay stays authoritative.
+
+## Evening review addendum (Dec 24, 20:19 IST)
+[HARNESS-FAULT-REVIEW-DEC24.md](HARNESS-FAULT-REVIEW-DEC24.md) contains
+exact legacy HTTP loop/cap/duplicate-evidence reproduction, two isolated
+mutant kills and pinned ADK AgentTool nested-cap proof. A cap of two can
+permit two parent plus two child model calls (3/3 framework trials);
+use one persisted global ledger, app-owned durable child jobs with scoped
+sessions, and deterministic partial outcome when cap is hit after evidence.
+No application changes or live inference. H01–H07 explicitly extend 2A
+acceptance tests; new runtime not yet implemented.
