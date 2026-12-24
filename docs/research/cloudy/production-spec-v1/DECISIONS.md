@@ -1,5 +1,5 @@
 # DECISIONS.md — Cloudy project decision register
-Owner: Ravi / Alex. Last updated 2026-12-24 17:50 IST.
+Owner: Ravi / Alex. Last updated 2026-12-24 22:19 IST.
 This is a living engineering decision log, not a new implementation branch.
 Keep it versioned and read it before changing architecture. Record new
 decisions with date, rationale, consequences and superseded decision where
@@ -25,6 +25,8 @@ direction is distinguished from proposed policy; unresolved choices stay open.
 | D13 / Dec 24 16:04 | Approved initial implementation on separate branch; choose database later. | Foundation head fe50dff985bc5b66fe1e369184397353272bc8ac7a1c41bfd2fc9d8a6b1c48bc, 119 cases passed, 10 local critical mutation kills. Main unchanged. |
 | D14 / Dec 24 17:35–17:42 | Codex owns further implementation, including the entire UI and backend. Bul owns research, design, acceptance and independent validation, no implementation edits/pushes. | Single strong owner on shared core, routine metadata/docs/isolated adapters can be separated after contracts mature. No merges or production changes without owner approval. |
 | D15 / Dec 24 17:45–17:50 | Design the *Cloudy-specific harness* around ADK before runner implementation, and refine with repeated trials. Reuse tested framework features; don't write a generic second agent loop. | Add durable policy, budget/deadline enforcement across restarts/children, permission/loop detection, progress, checkpoints, uncertainty/recovery, evidence publication, and quality evaluation. Harness needs repeatable evidence/fault trials, not a one-shot green test or claim of perfection. |
+
+| D16 / Dec 24 22:19 | Reject Hermes as Cloudy's shared multi-user production harness. A personal agent must be a session/state identity on shared, authenticated infrastructure, not a long-lived per-farmer desktop/server. | Hermes documents profiles as a shared OS trust boundary; separate OS users/containers would be necessary for unrelated users. Evaluate shared-service runtimes (Agno AgentOS, Mastra, Pi Durable, Pydantic Harness, current ADK); no framework migration approved. Keep isolated specialist workers optional. |
 
 ## Decisions still open / not silently decided
 - Target managed PostgreSQL provider/version, pool mode, credentials, backup,
