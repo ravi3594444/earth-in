@@ -20,6 +20,10 @@ This is the consolidated engineering and scientific research snapshot. It is not
 
 10. [Berambadi two-axis validation audit (Dec 24)](cloudy-berambadi-split-audit-dec24.md). Published measured-soil-moisture panel and weather/date leakage finding; synthetic split negative control; raw dataset access still blocked.
 
+11. [AgriFieldNet ground-reference audit (Dec 24)](cloudy-agrifield-reference-dec24.md). 65 real public rasters, 139 field IDs, sparse unknown labels and uncertain image radiometry; crop-context/geometry only.
+
+12. [Scientific pilot decision memo (Dec 24)](cloudy-scientific-pilot-decision-dec24.md). Observation-only first scope after engineering gates; no-go for predictive crop stress, explicit label manifest and next validation steps.
+
 ## Reproducible evidence packs
 
 | Pack | Actual scope |
@@ -32,6 +36,7 @@ This is the consolidated engineering and scientific research snapshot. It is not
 | [Label and archive qualification proof](proofs/cloudy-label-qualification-proof.zip) | Actual public STAC catalog pages, dataset permissions audit, consistency checks; no crop diagnosis or image pixels |
 | [Kosi ground-reference proof](proofs/cloudy-kosi-ground-reference-proof.zip) | Public paper table extraction, six actual STAC searches, grouped split feasibility and radar metadata validation; no raw labels or model fit |
 | [Berambadi split proof](proofs/cloudy-berambadi-split-proof.zip) | Published source metadata and synthetic date-lookup shortcut, verified joint split isolation; no field labels downloaded or model validation |
+| [AgriFieldNet proof](proofs/cloudy-agrifield-proof.zip) | Actual public label and spectral metadata checks, aggregate crop/field support, four test cases, full source hashes; no predictive scores |
 | [Live integration proof](proofs/cloudy-live-integration-proof.zip) | One staged Purnea real Helium/ADK/Earth-in/MNDWI report, 94.334 seconds; not production availability or load |
 | [Model services proof, public copy](proofs/cloudy-model-services-live-proof-public.zip) | MNDWI/SEN2SRLite/Prithvi staged service metrics; one deployment-only queue identifier redacted |
 

@@ -1,13 +1,15 @@
 30df8a35163cea4e54ba0a9354196c3d90b03ff7749c1335a876f01b377bf746  ./.gitattributes
-55845af9603c417b943590b40c463b628cbe1b70c68e977b9019327591442766  ./README.md
+e509524f6dfa4fddbf2ded1a9fa7bde980dc142f4bea06ca9adc7f8efd04b340  ./README.md
 9b4bc14fb6f9b60af21067f1be5ff7e73b9d83b734c6a7871d1a5ebfeea4db86  ./architecture-v2.md
 fff6d31dbb932b4634b02e07448783f5569ad60813b36927a1ad67bcf535bc76  ./architecture-v2.png
 37f9f470cd15550802f7e2e710df01d1b076be82ac14b85f81736fd2c5aa9646  ./architecture-v2.svg
 516facbf23a7f28883e691b688ca72f8cb7205329b0bc179979a96532b7d1467  ./capability-catalog-design.json
+38b5dd0fac1897ee5b5f7243ff5bb408c2bc85b33619445025b776e1f32953e2  ./cloudy-agrifield-reference-dec24.md
 209b0401d7da8a3c2923ea9c1a1fa733a8802a0d35476220bcbbbc0e4c77d977  ./cloudy-berambadi-split-audit-dec24.md
 cfc5693b47444096188a82d92def72e248751c24e2ecc98e984fd72788d3b067  ./cloudy-kosi-ground-reference-dec23.md
 6bba881c9d20e18ca498796521d8147c015d75c4a7d27d52966a2ab56789aaa2  ./cloudy-label-qualification-dec23.md
 9f4fb5be5d09e134e70e228f5559b2254e0fe343a02fd5aa163a6a6005f46e4f  ./cloudy-production-roadmap.md
+4650a9174eb547d64d1df6cc21e81cb129db4165655eb7e21c9a5bb41c7eca6f  ./cloudy-scientific-pilot-decision-dec24.md
 6a833ca064b96047b97663e47da818e180a570207a72d6c371444abd61fa58fe  ./dataset-audits/cimmyt-schema-audit.json
 cc308d31ebe6f7f409f423add4c9deb3cc6eb4beb2ff8f51cb9594aca2611b1e  ./dataset-audits/vineyard-schema-audit.json
 1f4912a9c06eb657dfbded4a7b84865f303a7a0bdc4572fee92451154ce69952  ./field-support/README.md
@@ -17,6 +19,7 @@ cc308d31ebe6f7f409f423add4c9deb3cc6eb4beb2ff8f51cb9594aca2611b1e  ./dataset-audi
 7a1bc6a5073eddd5315bd590c66b9ca308c8b40c48a8f92b03c60ed17158b654  ./fractional-pixel-review.md
 adb8ae87aa609feb3c2c20ffbc2fe3a73d5d570d19117c081ce910bb971fc568  ./production-research-report.md
 3418470a1ea99d1c086be1fafdc5f93fc31725471718700be661b2fe42cf7262  ./production-research-report.pdf
+559ece36592211b73308affda4225fb24a8e96d3ee35337ed710bea50130b581  ./proofs/cloudy-agrifield-proof.zip
 471826eeaac11b4eba63f1e76110419f33c3842953c3f9139dc9bde5e7498990  ./proofs/cloudy-architecture-offline-proof.zip
 8bc3bcc4f04d70b9c4556adeb4f3587982a205cef00e1d016272cb925275921c  ./proofs/cloudy-berambadi-split-proof.zip
 d1aa33c993e2bbcf2d4ba7c8f829ae27b51902e6efecd05860871b5f330d8796  ./proofs/cloudy-claim-publication-proof.zip
