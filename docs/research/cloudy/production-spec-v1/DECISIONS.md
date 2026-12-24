@@ -1,5 +1,5 @@
 # DECISIONS.md — Cloudy project decision register
-Owner: Ravi / Alex. Last updated 2026-12-24 22:50 IST.
+Owner: Ravi / Alex. Last updated 2026-12-24 23:02 IST.
 This is a living engineering decision log, not a new implementation branch.
 Keep it versioned and read it before changing architecture. Record new
 decisions with date, rationale, consequences and superseded decision where
@@ -31,6 +31,8 @@ direction is distinguished from proposed policy; unresolved choices stay open.
 | D17 / Dec 24 22:49 | Owner approved trial of Agno AgentOS plus Pydantic. Evaluate Agno's native agent/runtime with common Pydantic typed evidence contracts, and Pydantic AI Harness as a competing execution engine (or separately bounded worker only if explicitly justified). | Do not nest two redundant agent loops or assume native PydanticAI-in-AgentOS availability. No production framework replacement yet. Existing ADK control remains; select after matched fault, scope, recovery, cost and scientific evidence gates. |
 
 | D18 / Dec 24 22:50 | Owner clarified the proposed layered trial: Agno AgentOS for service/API, queue, sessions, child-job orchestration and streaming; Pydantic AI Harness for the core model/tool loop and reusable safety/context capabilities; Pydantic schemas for scientific contracts. | Supersedes D17's side-by-side interpretation, not the production ADR. Prove the external-agent adapter against pinned packages, avoid duplicate loops/queues/memory authorities, and gate migration on fault and isolation tests. ADK remains control; no implementation changes until Codex follows approved spec. |
+
+| D19 / Dec 24 23:02 | Owner permits ongoing DeepSeek V4.1 Flash 1214 test-only calls using the already-limited AI/ML API credential, total provider ceiling USD 0.50, not per-test. | Use bounded, meaningful evaluation without repeatedly asking; track provider responses, token counts and conservative cost estimates, stop if cap/credit/rate error; do not claim actual charges absent billing receipt or add funds. No production data/keys or deploy authorization. Keep credential out of repository and logs. |
 
 ## Decisions still open / not silently decided
 - Target managed PostgreSQL provider/version, pool mode, credentials, backup,
