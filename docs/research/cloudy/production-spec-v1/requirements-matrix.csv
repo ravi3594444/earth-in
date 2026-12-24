@@ -1,0 +1,17 @@
+requirement,description,tests,current_status,evidence_or_blocker
+P01,Ordinary chat independent of satellite,T01,known defect,HTTP 503 without satellite reproduced
+P02,Versioned true geometry,T09 T13 T17,known defect,bbox substitution and mixed-pixel limits
+P03,Farm logs crop and sowing date with consent,T04 T17 T20,spec only,No live farm collection
+P04,Calibrated typed observations and weather,T09 T10 T11 T12 T13 T16,partial tests pass; blockers,NDVI/masks; wrong-area stale weather/geometry missing
+P05,Bounded public research,T15 T19 T23,known defect + candidate,cache collision; NOCA optional not deployed
+P06,Claims truthful and separate advice,T13 T14 T16 T23,known defect,wrong numbers and flood admitted
+P07,Durable runs and events,T02 T03 T05 T06 T07 T08 T21,contract probe only,"actual ADK database persistence, application queue not built"
+P08,Private editable memory,T02 T03 T04 T20 T22,spec / probe,scope tests not full product security
+P09,Authorized meaningful scheduled checks,T05 T08 T20,spec only,no watch implementation
+P10,Responsive map/chat progress,T01 T07 T17,frontend baseline,UI unit/lint/build; browser environment blocker
+P11,Evidence exports and access,T14 T16 T22,spec / prior proof,scientific publication gate not implemented
+N01,No critical cross-tenant data leak,T04 T18 T19 T22,reference test only,production auth/RLS not implemented
+N02,No duplicate terminal event or paid effect,T05 T06 T07 T08,spec only,requires durable worker
+N03,Controlled pilots load and recovery,T24,planned,not measured
+N04,No predictive crop claims before independent validation,T14 T25,no-go decision,label manifest & scientific blockers
+N05,Test suite catches intentional bugs,T10 T11 T13 T16 T18,verified targeted,curated mutations plus survivor boundary oracle

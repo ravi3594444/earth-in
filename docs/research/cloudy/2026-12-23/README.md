@@ -53,3 +53,7 @@ Extract proofs into a **separate experiment directory**, not the application sou
 - Further experiments and implementation remain pending; do not merge or deploy assumptions.
 
 [SHA256 checksums](SHA256SUMS) for this snapshot.
+
+## Production specification v1 (December 24)
+
+[Complete PRD, system design, contracts, API, science, UX, security, acceptance gates, Ban/Proof/Check, test receipts and engineering handoff](../production-spec-v1/00-README.md). Test-only; actual source baseline and deliberate mutations, real local Postgres contract probes, selected NOCA upstream fixture tests. No application code or deployment changes.

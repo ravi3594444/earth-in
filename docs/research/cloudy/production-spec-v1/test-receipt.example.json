@@ -1,0 +1,26 @@
+{
+  "schema": "cloudy-test-receipt.v1",
+  "requirement_id": "P04/T10",
+  "scope": "isolated experiment; actual source; synthetic numerical case",
+  "behavior": "greenness threshold inclusive at exact equality",
+  "source_revision": "a650988e87928cfa768a55932b98046c249a2048d1889beeb00a3dbad093d6f5",
+  "source_file": "area_data.py",
+  "positive": {
+    "test": "test_exact_threshold_is_inclusive",
+    "oracle": "red=1000, nir=3000, zero offset, NDVI=(3000-1000)/(3000+1000)=0.5; threshold 0.5 must count one valid green cell",
+    "expected": {"mean": 0.5, "green": 1},
+    "baseline": "pass"
+  },
+  "opposite": {
+    "test": "test_exact_threshold_is_inclusive with strict > mutant",
+    "mutation": "np.sum(values>=green) -> np.sum(values>green)",
+    "expected_assertion": "assert result['green']==1",
+    "mutant_observed": {"green": 0},
+    "old_suite": "survived",
+    "strengthened_test": "failed_by_assertion",
+    "restored_baseline": "pass"
+  },
+  "source_restored": true,
+  "lint": "proof scripts passed Ruff 0.15.6",
+  "limitations": "one boundary, not overall suite coverage or crop health validation"
+}
