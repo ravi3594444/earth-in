@@ -1,0 +1,49 @@
+# Cloudy production readiness verdict — 25 December 2026
+**Verdict: NO-GO to ship or migrate the live product. Conditional GO to implement the candidate in an isolated Codex branch once Ravi approves an ADR.**
+
+The purpose is to evaluate a shared personal Earth assistant, not to prove that one model can answer some questions. The current source is not the proposed AgentOS/Pydantic architecture. GitHub check: main `0ca4fb75854a83be71e51b90be840ee2e2716593ed996a43c29479db54adddd6` and foundation `fe50dff985bc5b66fe1e369184397353272bc8ac7a1c41bfd2fc9d8a6b1c48bc` unchanged. Latest PR #3 is the older pilot draft; no new implementation PR or foundation push CI run. #4–8 open. No merge, deployment, database provisioning or production code changes.
+
+## Evidence-backed architecture recommendation
+Use Agno AgentOS as the leading outer-service candidate for API/authentication, run/session IDs, queues, run transport; one Pydantic AI executor per bounded run, with Pydantic v2 contracts in pure domain core. Keep ADK as a pinned control until owner-approved ADR. Do not nest an Agno model loop and Pydantic model loop for the same run. Reuse Earth-in scientific tools and worker services. An external adapter is necessary; the product owns the budget ledger, evidence and claim validation, operation receipts, policy, main/subchat memory scope, authorization at every side-effect and checkpoint. Do not claim these are all automatic framework features.
+
+For one service replica, PostgreSQL durable jobs plus local live stream can be sufficient for a research pilot; multiple replicas using native Agno live stream/cancel require tested shared coordination (Redis/Valkey) or another deliberately designed mechanism. This is a measured conditional infrastructure choice, not approval to provision. Production Redis version, Postgres provider/version, auth integration, storage, backup and scaling policy remain decisions.
+
+## Readiness matrix (test tiers must stay separate)
+| Gate | Evidence to date | Product release status |
+|---|---|---|
+| H01 + H04 limits and honest partial | Legacy HTTP code fails #4; actual candidate scripted parent/child: exact 4 admitted, cap3 preserved partial, cap1 failed with no evidence; mutation caught | RED: implement product and test actual API/UX |
+| H02 aggregate child budget | Real candidate PostgreSQL crash test: cap5 across attempts incl uncertain; mutants 6 and 7 failed | RED: independent queued children, concurrent race, real token/cost reservation, stale dispatch fence |
+| H03 no-progress/dedup | Existing legacy returns 5 duplicate cards for one collection; #5 open. Candidate controlled loop/wrap tests pass/stop | RED: semantic fingerprint/immutable evidence tests with legitimate changes |
+| H05 crash, cancel, wait, effect safety | Real queue recovered same run but default replayed tool twice (#7); stable unique DB effect guard passed mutation/restore; uncertain reservation persisted | RED: external idempotency/reconcile, waiting parent slot release, transcript checkpoint, stale attempt fence |
+| H06 ordered progress and replay | Real 2 separate workers + shared Redis/Postgres: all 4 content chunks ordered, foreign 404, authorized remote cancel and no later effects; after Redis expiry DB fallback indexes 2–5. Both config mutations failed | RED: actual product journal and frontend, stale writer/active outage, slow client, restart and cancellation races (#8) |
+| H07 isolation and memory | 48 local AgentOS calls included positive/negative tenant isolation and mutation; cross-tenant resume/cancel404 | RED: production auth, RLS and child memory/farm/season write tests. No shared per-user server |
+| Model + evidence | Real DeepSeek 16/16 on 8 synthetic cases twice, 34 requests, 23,745 tokens; independent claim checks. Not per-farm accuracy | RED: holdout with real eligible dated source receipts, actual Helium primary and DeepSeek delegation/fallback, uncited output fails closed |
+| Scientific claims | Prior calibration, native-pixel support/coverage/hindsight/mixed-pixel tests; insufficient field-level ground truth for stress prediction | RED for predictive/agronomic/commercial claims. Observation-only pilot allowed only after support and evidence gates |
+| Frontend + lifecycle | Existing prototype, not live candidate; ordinary chat, persistent subchats, job reconnect/cancel and real map/area versions not verified full path | RED |
+| Security/ops/capacity | Disposable PG18.6, old local Redis 6.2.14 binary used only for tests; pinned components; no deployment target load, backup/restore, credential/quota, DB16/17, CI proof | RED |
+| Production ownership/ADR | Ravi conditional trial, Codex owns implementation. No migration/merge/real service changes approved | RED |
+
+**Evidence is strong enough to stop repeating the same fixture smoke tests.** No percentage of production readiness is meaningful when mandatory gates fail; green research gates only qualify the candidate for further engineering.
+
+## Exact Codex handoff sequence, not implementation
+1. Resolve #4, #5, #6, #7, #8 in an isolated feature branch. Review D01–D20 and choose a single runtime ADR (candidate vs ADK control, rollback path). Update existing AGENTS/PRD/SPECS/HANDOFF to reference versioned runtime and proof.
+2. Establish authenticated shared service, persistent main/subchat identity, migrations and least-privilege PostgreSQL role/RLS and scoped source registry. One durable run ID, one event journal, attempt generation. No global 210s Vercel proxy timeout. No per-user idle model loop.
+3. Implement one persisted multi-dimensional budget and side-effect receipt ledger; pre-dispatch reservation, uncertain reconciliation, root/child allocation, stable idempotency keys, expired lease fencing. Provider retries only through budget gateway. Explicit terminal partial/no evidence.
+4. Implement durable wait/child wake, evidence/claim gates before publication, bounded no-progress and distinct fresh-source handling. Persist safe progress and snapshots; connect SSE UI to actual backend; handle live reconnect and durable fallback, cancellation and stale attempts.
+5. Against exact build and disposable DB, independent black-box tests with expected numerical/scoped evidence oracle, allowed + rejected path + planted mutant red + restored green. Include real process death, competing parallel workers, replay after cache loss, wrong tenant/farm/date, missing data, cancellation and SDK transport failures. Lint/types/migrations/browser tests; record pinned build ID and receipts; no fake model verification.
+6. Qualification on agreed pilot hardware and managed DB: sequential & concurrency latency, queue fairness, memory/CPU, cost caps, quotas, recovery/backup/restore, TLS/auth, provider outage, security and operational drill. Only authorized test resources; no new funding/provisioning implicitly approved. 
+7. Controlled observation-only pilot with real dated satellite receipts; no crop-stress/flood confirmation/prescription beyond scientific eligibility, no future report leakage. Commercial licensing and buyer corrections separate. Independent scientific validation and owner approval before wider product launch.
+
+### Next important independent tests
+Concurrent aggregate budget reservation across truly independent queued children/replicas; root waiting releases a worker and main chat runs while child waits; stale attempt can't dispatch/publish after reclaim; actual long transcript recovery with scoped checkpoint; active outage for event buffer and canonical snapshot recovery. Model test allowance D19 remains USD .50 total provider cap; no additional paid calls today. Keep test-only isolated artifacts, no secrets/private farm records.
+
+### Reproducible evidence
+- [Legacy failures/H01–H07](HARNESS-FAULT-REVIEW-DEC24.md)
+- [Runtime comparison and isolation](SHARED-AGENT-RUNTIMES-DEC24.md)
+- [Bridge integration](AGNO-PYDANTIC-BRIDGE-DEC24.md)
+- [Live DeepSeek fixture](AGNO-PYDANTIC-DEEPSEEK-LIVE-DEC24.md), [16-case evidence challenge](DEEPSEEK-EVIDENCE-CHALLENGE-DEC24.md)
+- [Crash and replay guard](AGNO-PYDANTIC-QUEUE-CRASH-DEC24.md), [aggregate budget crash](AGNO-PYDANTIC-AGGREGATE-BUDGET-DEC25.md)
+- [Two-replica SSE/cancel](AGNO-PYDANTIC-MULTI-REPLICA-DEC25.md), [durable SSE after buffer expiry](AGNO-PYDANTIC-DURABLE-SSE-DEC25.md)
+- [Decision register](DECISIONS.md)
+
+**No production GO until Codex provides an exact candidate build and all mandatory product/pilot gates are independently verified.**
