@@ -9,13 +9,13 @@ Use Agno AgentOS as the leading outer-service candidate for API/authentication, 
 For one service replica, PostgreSQL durable jobs plus local live stream can be sufficient for a research pilot; multiple replicas using native Agno live stream/cancel require tested shared coordination (Redis/Valkey) or another deliberately designed mechanism. This is a measured conditional infrastructure choice, not approval to provision. Production Redis version, Postgres provider/version, auth integration, storage, backup and scaling policy remain decisions.
 
 ## Readiness matrix (test tiers must stay separate)
-Updated 25 Dec 2026, 23:51 IST after independent queued child race and waiting-root worker-slot proofs; release verdict unchanged.
+Updated 26 Dec 2026, 03:44 IST after actual stale executor lease reclaim proof; release verdict unchanged.
 | Gate | Evidence to date | Product release status |
 |---|---|---|
 | H01 + H04 limits and honest partial | Legacy HTTP code fails #4; actual candidate scripted parent/child: exact 4 admitted, cap3 preserved partial, cap1 failed with no evidence; mutation caught | RED: implement product and test actual API/UX |
-| H02 aggregate child budget | Real candidate PostgreSQL crash test: cap5 across attempts incl uncertain; mutants 6 and 7 failed. Independent queued children across two actual workers: cap2 held; no-lock mutant admitted 3, restored pass. | RED: dynamic authorized child grants, real token/cost reservation, stale dispatch fence, product path |
+| H02 aggregate child budget | Real candidate PostgreSQL crash test: cap5 across attempts incl uncertain; mutants 6 and 7 failed. Independent queued children across two actual workers: cap2 held; no-lock mutant admitted 3, restored pass. | RED: dynamic authorized child grants, real token/cost reservation, remote dispatch reconciliation and product path |
 | H03 no-progress/dedup | Existing legacy returns 5 duplicate cards for one collection; #5 open. Candidate controlled loop/wrap tests pass/stop | RED: semantic fingerprint/immutable evidence tests with legitimate changes |
-| H05 crash, cancel, wait, effect safety | Real queue recovered same run but default replayed tool twice (#7); stable unique DB effect guard passed mutation/restore; uncertain reservation persisted. Waiting logical root released A's worker: ordinary chat 0.24s while B child blocked; planted wait starved chat for 8.42s; restored 0.23s. | RED: actual durable wake/outbox and scoped transcript checkpoint, external idempotency/reconcile, stale attempt fence |
+| H05 crash, cancel, wait, effect safety | Real queue recovered same run but default replayed tool twice (#7); stable unique DB effect guard passed mutation/restore; uncertain reservation persisted. Waiting logical root released A's worker: ordinary chat 0.24s while B child blocked; planted wait starved chat for 8.42s; restored 0.23s. Frozen worker reclaimed; original callback resumed, fenced DB-local dispatch and publication independently; each planted fence removal leaked an effect despite native green. | RED: actual durable wake/outbox and scoped transcript checkpoint, external idempotency/reconcile and product gate integration |
 | H06 ordered progress and replay | Real 2 separate workers + shared Redis/Postgres: all 4 content chunks ordered, foreign 404, authorized remote cancel and no later effects; after Redis expiry DB fallback indexes 2–5. Both config mutations failed | RED: actual product journal and frontend, stale writer/active outage, slow client, restart and cancellation races (#8) |
 | H07 isolation and memory | 48 local AgentOS calls included positive/negative tenant isolation and mutation; cross-tenant resume/cancel404 | RED: production auth, RLS and child memory/farm/season write tests. No shared per-user server |
 | Model + evidence | Real DeepSeek 16/16 on 8 synthetic cases twice, 34 requests, 23,745 tokens; independent claim checks. Not per-farm accuracy | RED: holdout with real eligible dated source receipts, actual Helium primary and DeepSeek delegation/fallback, uncited output fails closed |
@@ -36,7 +36,7 @@ Updated 25 Dec 2026, 23:51 IST after independent queued child race and waiting-r
 7. Controlled observation-only pilot with real dated satellite receipts; no crop-stress/flood confirmation/prescription beyond scientific eligibility, no future report leakage. Commercial licensing and buyer corrections separate. Independent scientific validation and owner approval before wider product launch.
 
 ### Next important independent tests
-Concurrent root race and waiting-root slot proof now archived; next, stale attempt can't dispatch/publish after reclaim; actual long transcript recovery with scoped checkpoint; active outage for event buffer and canonical snapshot recovery. Model test allowance D19 remains USD .50 total provider cap; no additional paid calls today. Keep test-only isolated artifacts, no secrets/private farm records.
+Concurrent root race, waiting-root slot and stale-attempt DB-local fence proof now archived; next, actual long transcript recovery with scoped checkpoint; active outage for event buffer and canonical snapshot recovery. Model test allowance D19 remains USD .50 total provider cap; no additional paid calls today. Keep test-only isolated artifacts, no secrets/private farm records.
 
 ### Reproducible evidence
 - [Legacy failures/H01–H07](HARNESS-FAULT-REVIEW-DEC24.md)
@@ -45,6 +45,7 @@ Concurrent root race and waiting-root slot proof now archived; next, stale attem
 - [Live DeepSeek fixture](AGNO-PYDANTIC-DEEPSEEK-LIVE-DEC24.md), [16-case evidence challenge](DEEPSEEK-EVIDENCE-CHALLENGE-DEC24.md)
 - [Crash and replay guard](AGNO-PYDANTIC-QUEUE-CRASH-DEC24.md), [aggregate budget crash](AGNO-PYDANTIC-AGGREGATE-BUDGET-DEC25.md)
 - [Concurrent independent queued children](AGNO-PYDANTIC-CONCURRENT-ROOT-DEC25.md), [worker slot while root waits](AGNO-PYDANTIC-WAITING-ROOT-DEC25.md)
+- [Stale executor after true reclaim](AGNO-PYDANTIC-STALE-FENCE-DEC26.md)
 - [Two-replica SSE/cancel](AGNO-PYDANTIC-MULTI-REPLICA-DEC25.md), [durable SSE after buffer expiry](AGNO-PYDANTIC-DURABLE-SSE-DEC25.md)
 - [Decision register](DECISIONS.md)
 
