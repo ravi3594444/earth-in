@@ -27,6 +27,7 @@ Updated 27 Dec 2026, 03:46 IST after durable cancellation under actual Redis out
 **Evidence is strong enough to stop repeating the same fixture smoke tests.** No percentage of production readiness is meaningful when mandatory gates fail; green research gates only qualify the candidate for further engineering.
 
 ## Exact Codex handoff sequence, not implementation
+[Single copy-ready implementation prompt and acceptance sequence](CODEX-IMPLEMENTATION-ENTRY-DEC27.md).
 1. Resolve #4, #5, #6, #7, #8 in an isolated feature branch. Review D01–D21 and choose a single runtime ADR (candidate vs ADK control, rollback path). Update existing AGENTS/PRD/SPECS/HANDOFF to reference versioned runtime and proof.
 2. Establish authenticated shared service, persistent main/subchat identity, migrations and least-privilege PostgreSQL role/RLS and scoped source registry. One durable run ID, one event journal, attempt generation. No global 210s Vercel proxy timeout. No per-user idle model loop.
 3. Implement one persisted multi-dimensional budget and side-effect receipt ledger; pre-dispatch reservation, uncertain reconciliation, root/child allocation, stable idempotency keys, expired lease fencing. Provider retries only through budget gateway. Explicit terminal partial/no evidence.
