@@ -9,7 +9,7 @@ Use Agno AgentOS as the leading outer-service candidate for API/authentication, 
 For one service replica, PostgreSQL durable jobs plus local live stream can be sufficient for a research pilot; multiple replicas using native Agno live stream/cancel require tested shared coordination (Redis/Valkey) or another deliberately designed mechanism. This is a measured conditional infrastructure choice, not approval to provision. Production Redis version, Postgres provider/version, auth integration, storage, backup and scaling policy remain decisions.
 
 ## Readiness matrix (test tiers must stay separate)
-Updated 26 Dec 2026, 21:53 IST after actual active Redis outage and canonical snapshot proof; release verdict unchanged.
+Updated 26 Dec 2026, 23:53 IST after real dated satellite source holdout and live model evaluation; release verdict unchanged.
 | Gate | Evidence to date | Product release status |
 |---|---|---|
 | H01 + H04 limits and honest partial | Legacy HTTP code fails #4; actual candidate scripted parent/child: exact 4 admitted, cap3 preserved partial, cap1 failed with no evidence; mutation caught | RED: implement product and test actual API/UX |
@@ -18,7 +18,7 @@ Updated 26 Dec 2026, 21:53 IST after actual active Redis outage and canonical sn
 | H05 crash, cancel, wait, effect safety | Real queue recovered same run but default replayed tool twice (#7); stable unique DB effect guard passed mutation/restore; uncertain reservation persisted. Waiting logical root released A's worker: ordinary chat 0.24s while B child blocked; planted wait starved chat for 8.42s; restored 0.23s. Frozen worker reclaimed; original callback resumed, fenced DB-local dispatch and publication independently; each planted fence removal leaked an effect despite native green. | RED: actual durable wake/outbox, checkpoint multi-crash/uncertain reconciliation, external idempotency/reconcile and product gate integration |
 | H06 ordered progress and replay | Real 2 separate workers + shared Redis/Postgres: all 4 content chunks ordered, foreign 404, authorized remote cancel and no later effects; after Redis expiry DB fallback indexes 2–5. Both config mutations failed. Redis SIGKILL during active run: native old cursor 1 replay after fresh restart HTTP200 returned zero content, only index2 despite COMPLETED. Scoped canonical PG snapshot preserved two active and all four final events; omitted-event mutation failed, restored passed. | RED: actual product journal, canonical reset detection and frontend; stale writes, slow clients, active cancellation intent and restart races (#8) |
 | H07 isolation and memory | 48 local AgentOS calls included positive/negative tenant isolation and mutation; cross-tenant resume/cancel404; scoped native checkpoint restored 51 synthetic messages after SIGKILL, one completed effect, unknown hold preserved. Dropped history duplicated effect; removed scope guard leaked parent marker into child and foreign model despite native run read404. Both mutants red. | RED: production auth, RLS and child memory/farm/season write tests. No shared per-user server |
-| Model + evidence | Real DeepSeek 16/16 on 8 synthetic cases twice, 34 requests, 23,745 tokens; independent claim checks. Not per-farm accuracy | RED: holdout with real eligible dated source receipts, actual Helium primary and DeepSeek delegation/fallback, uncited output fails closed |
+| Model + evidence | Real DeepSeek 16/16 synthetic, 34 requests/23,745 tokens; real dated Sentinel-2 public bbox challenge 5/5, 10 requests/6,573 tokens. Jan26 clear observation catalog-created Mar4 excluded for Jan28; wrong-bbox and fabricated-cloud mutations failed. Structured evidence only, not per-farm accuracy. | RED: product integration, independent diverse real source holdouts, actual Helium/DeepSeek delegation/fallback, uncited output fails closed |
 | Scientific claims | Prior calibration, native-pixel support/coverage/hindsight/mixed-pixel tests; insufficient field-level ground truth for stress prediction | RED for predictive/agronomic/commercial claims. Observation-only pilot allowed only after support and evidence gates |
 | Frontend + lifecycle | Existing prototype, not live candidate; ordinary chat, persistent subchats, job reconnect/cancel and real map/area versions not verified full path | RED |
 | Security/ops/capacity | Disposable PG18.6, old local Redis 6.2.14 binary used only for tests; pinned components; no deployment target load, backup/restore, credential/quota, DB16/17, CI proof | RED |
@@ -27,7 +27,7 @@ Updated 26 Dec 2026, 21:53 IST after actual active Redis outage and canonical sn
 **Evidence is strong enough to stop repeating the same fixture smoke tests.** No percentage of production readiness is meaningful when mandatory gates fail; green research gates only qualify the candidate for further engineering.
 
 ## Exact Codex handoff sequence, not implementation
-1. Resolve #4, #5, #6, #7, #8 in an isolated feature branch. Review D01–D20 and choose a single runtime ADR (candidate vs ADK control, rollback path). Update existing AGENTS/PRD/SPECS/HANDOFF to reference versioned runtime and proof.
+1. Resolve #4, #5, #6, #7, #8 in an isolated feature branch. Review D01–D21 and choose a single runtime ADR (candidate vs ADK control, rollback path). Update existing AGENTS/PRD/SPECS/HANDOFF to reference versioned runtime and proof.
 2. Establish authenticated shared service, persistent main/subchat identity, migrations and least-privilege PostgreSQL role/RLS and scoped source registry. One durable run ID, one event journal, attempt generation. No global 210s Vercel proxy timeout. No per-user idle model loop.
 3. Implement one persisted multi-dimensional budget and side-effect receipt ledger; pre-dispatch reservation, uncertain reconciliation, root/child allocation, stable idempotency keys, expired lease fencing. Provider retries only through budget gateway. Explicit terminal partial/no evidence.
 4. Implement durable wait/child wake, evidence/claim gates before publication, bounded no-progress and distinct fresh-source handling. Persist safe progress and snapshots; connect SSE UI to actual backend; handle live reconnect and durable fallback, cancellation and stale attempts.
@@ -36,7 +36,7 @@ Updated 26 Dec 2026, 21:53 IST after actual active Redis outage and canonical sn
 7. Controlled observation-only pilot with real dated satellite receipts; no crop-stress/flood confirmation/prescription beyond scientific eligibility, no future report leakage. Commercial licensing and buyer corrections separate. Independent scientific validation and owner approval before wider product launch.
 
 ### Next important independent tests
-Concurrent root race, waiting-root slot, stale-attempt DB-local fence and actual scoped transcript checkpoint proofs now archived; active Redis outage and canonical snapshot proof now archived; next, real dated evidence holdout if feasible, then durable cancellation intent and outage races if needed. Model test allowance D19 remains USD .50 total provider cap; no additional paid calls today. Keep test-only isolated artifacts, no secrets/private farm records.
+Concurrent root race, waiting-root slot, stale-attempt DB-local fence and actual scoped transcript checkpoint proofs now archived; active Redis outage and canonical snapshot proof now archived; real dated evidence holdout now archived; next, durable cancellation intent and outage races if needed. Model test allowance D19 remains USD .50 total provider cap; current test 10 provider requests, 6,573 tokens, prior-rate estimate USD 0.000559–0.002627 (not billed charge). No more easy model smoke tests. Keep test-only isolated artifacts, no secrets/private farm records.
 
 ### Reproducible evidence
 - [Legacy failures/H01–H07](HARNESS-FAULT-REVIEW-DEC24.md)
@@ -47,6 +47,7 @@ Concurrent root race, waiting-root slot, stale-attempt DB-local fence and actual
 - [Concurrent independent queued children](AGNO-PYDANTIC-CONCURRENT-ROOT-DEC25.md), [worker slot while root waits](AGNO-PYDANTIC-WAITING-ROOT-DEC25.md)
 - [Stale executor after true reclaim](AGNO-PYDANTIC-STALE-FENCE-DEC26.md), [native checkpoint recovery and scope](AGNO-PYDANTIC-SCOPED-CHECKPOINT-DEC26.md)
 - [Two-replica SSE/cancel](AGNO-PYDANTIC-MULTI-REPLICA-DEC25.md), [durable SSE after buffer expiry](AGNO-PYDANTIC-DURABLE-SSE-DEC25.md), [active Redis interruption and canonical reset](AGNO-PYDANTIC-ACTIVE-REDIS-OUTAGE-DEC26.md)
+- [Real dated-source holdout and live evidence gate](AGNO-PYDANTIC-REAL-DATED-HOLDOUT-DEC26.md)
 - [Decision register](DECISIONS.md)
 
 **No production GO until Codex provides an exact candidate build and all mandatory product/pilot gates are independently verified.**
